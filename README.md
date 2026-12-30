@@ -1,31 +1,23 @@
-# 群星簿 Astil
+# Astill（群星簿）
 
-> 看见爆款逻辑，一键拍出同款。把链接学成工作流，直接在桌面执行。
+> 本地优先的个人 AI 工作系统：工作流学习与一键执行、爆款拆解与复刻、记忆星云、跨设备协同。
 
 - **🌐 产品官网 / Official Website**: https://lyluna.github.io/astil/
 - **⬇️ 下载最新 Windows 安装包 / Download Latest Installer**: https://github.com/Lyluna/astil/releases/latest/download/Astil_Windows_x64-setup.exe
-- **Release 页面 / Releases**: https://github.com/Lyluna/astil/releases
+- **Release 页面 / Releases**: https://github.com/Lyluna/astil/releases/tag/v0.3.26
 
-## 核心能力 Highlights
+## v0.3.26 亮点
 
-1. **爆款视频拆解与同款复刻（Viral Studio）**：发抖音/小红书链接或本地 MP4，拆出钩子与五段节奏比例，换主题一键生成带离线中文配音与高清运镜画面的 1080×1920 竖屏成片，可存成爆款模板反复换题再拍。
-2. **链接工作流学习与直接运行（Workflow Hub）**：粘贴 X 长文、网页链接或文案，自动提炼原则、指标、步骤，在后台 Agent 会话中一键执行。内置土豆姐原则·目标·实证、Theo 代码库提速审计等工作流；L0 常驻原则 1500 字预算封顶防上下文腐化，L1 默认按需调用。
-3. **纯 API 工具循环与安全审批（Pure API Tool Loop）**：填一个 OpenAI 兼容 API Key 或选本机 Ollama 本地模型即可使用，文件写入先弹审批卡确认。
-4. **四层记忆星云（Memory Nebula）**：分层记忆与预算封顶召回，本地保存。
-5. **离线语音与隐私（On-device Voice）**：内置 `whisper.cpp` 与 tiny 模型开箱可用，人声不出本机。
+1. **品牌统一 Astill**：B2 星核轨道图标、窗口标题与桌面快捷方式统一为 Astill（内部 `productName` 保持 Astil 平滑升级）。
+2. **8 套精选内置工作流**：新增最小可用切片实战、启发式代码进化（轻量 RSI）、五段证据交付与反例清理、多 Agent 并行干净交接。
+3. **抖音图文笔记拆解**：抖音图文作品可直接拉取高清原图并生成图卡脚本。
+4. **跨设备与记忆新引擎**：连接串/二维码配对、记忆账本双向同步引擎、手表网页审批台（跨机硬件端到端联测持续推进中）。
 
-## 安装说明 Installation (v0.3.24)
+## 安装与校验 (v0.3.26)
 
-- **中英文双语安装界面**：安装包内置简体中文（Simplified Chinese）和 English，默认随 Windows 系统语言自动匹配。
-- **免 UAC 当前用户安装**：默认安装到当前用户目录（`%LOCALAPPDATA%\Astil`），无需管理员权限；安装器默认提供简体中文与英文环境自适应。
-- **文件大小 / Size**: 120.06 MiB
-- **SHA-256**: `4855c3148a4bbc9d637ec2b78a8e18eb43a799bf390ab727c303c51b2e2c32dc`
+- **文件大小 / Size**: 120.16 MiB
+- **SHA-256**: `1a7a51f4feb1c17e3a9e0a64f4cc333760d58c7d3d237e3f1dc1c0ca9e9e5f1b`
 
-在 Windows PowerShell 中核对哈希：
 ```powershell
 certutil -hashfile "下载路径\Astil_Windows_x64-setup.exe" SHA256
 ```
-
-## 隐私与说明
-
-所有本地记忆、规则与离线语音识别默认保留在你自己的电脑上。软件安装包随 Release 发布，官网静态托管于 GitHub Pages。

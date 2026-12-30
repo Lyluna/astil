@@ -1,1 +1,1 @@
-4855c3148a4bbc9d637ec2b78a8e18eb43a799bf390ab727c303c51b2e2c32dc  Astil_Windows_x64-setup.exe
+1a7a51f4feb1c17e3a9e0a64f4cc333760d58c7d3d237e3f1dc1c0ca9e9e5f1b  Astil_Windows_x64-setup.exe
