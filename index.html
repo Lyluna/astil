@@ -1,1906 +1,485 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23101B38%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%2012.92%2069.72%20A%2042%2016.5%20-28.0%200%201%2087.08%2030.28%22%20fill%3D%22none%22%20stroke%3D%22%237CA8FF%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.75%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M50%2015%20C52.8%2032%2061.5%2043.2%2077%2050%20C61.5%2056.8%2052.8%2068%2050%2085%20C47.2%2068%2038.5%2056.8%2023%2050%20C38.5%2043.2%2047.2%2032%2050%2015%20Z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M%2087.08%2030.28%20A%2042%2016.5%20-28.0%200%201%2012.92%2069.72%22%20fill%3D%22none%22%20stroke%3D%22%237CA8FF%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2288.08%22%20cy%3D%2229.28%22%20r%3D%225%22%20fill%3D%22%237CA8FF%22/%3E%0A%20%20%20%20%3C/svg%3E">
-<title>群星簿 Astil — 看见爆款逻辑，一键拍出同款</title>
-<meta name="description" content="群星簿 Astil：本地优先的 AI 工作台。爆款视频拆解与 1080×1920 同款复刻、链接工作流学习即用、四层记忆星云、逆向取证与离线语音。">
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23111827'/><path d='M50 18C53 34 62 44 80 50C62 56 53 66 50 82C47 66 38 56 20 50C38 44 47 34 50 18Z' fill='%23FFFFFF'/><ellipse cx='50' cy='50' rx='40' ry='15' transform='rotate(-28 50 50)' fill='none' stroke='%234F7CFF' stroke-width='5'/></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astill — 说一句，剩下的交给我</title>
 <style>
-  :root {
-    --bg: #0A0E17;
-    --bg-soft: #0F1626;
-    --bg-deep: #070B12;
-    --card: rgba(20, 28, 46, 0.72);
-    --card-solid: #141C2E;
-    --line: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(229, 181, 103, 0.32);
-    --gold: #E5B567;
-    --gold-deep: #D4A24C;
-    --gold-soft: rgba(229, 181, 103, 0.12);
-    --blue: #7CB8FF;
-    --blue-soft: rgba(124, 184, 255, 0.12);
-    --mint: #6FCF97;
-    --text: #F2F5FA;
-    --muted: #A8B4C8;
-    --dim: #77849B;
-    --font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  body.no-scroll { overflow: hidden; }
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; color: inherit; cursor: pointer; }
-  img { display: block; max-width: 100%; }
-  h1, h2, h3, p { margin: 0; }
-  [hidden] { display: none !important; }
-  ::selection { background: rgba(229, 181, 103, 0.28); color: #FFFFFF; }
+:root{--bg:#F7F6F2;--white:#FFFFFF;--ink:#0E1524;--ink2:#596274;--ink3:#8B93A3;--line:rgba(14,21,36,.09);--blue:#2457E6;--blue-soft:rgba(36,87,230,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+a{text-decoration:none;color:inherit}
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,21,36,.05)}
+.nav-in{height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.03em}
+.brand svg{width:30px;height:30px}
+.nav-links{display:flex;gap:32px;font-size:14px;color:var(--ink2);font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .18s ease,background .18s ease;letter-spacing:-.01em}
+.btn:hover{transform:translateY(-1px)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#1E293B}
+.btn-line{background:#fff;border-color:rgba(14,21,36,.14);color:var(--ink)}.btn-line:hover{border-color:rgba(14,21,36,.28)}
+.btn-sm{padding:9px 18px;font-size:13px}
+.hero{padding:86px 0 48px;text-align:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--blue);background:var(--blue-soft);padding:6px 14px;border-radius:99px;font-weight:600;margin-bottom:26px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block}
+h1{font-size:58px;font-weight:680;line-height:1.1;letter-spacing:-.04em;max-width:1000px;margin:0 auto 22px}
+h1 .accent{color:var(--blue)}
+.hero-sub{font-size:20px;line-height:1.6;color:var(--ink2);max-width:660px;margin:0 auto 36px;font-weight:400;letter-spacing:-.01em}
+.hero-cta{display:flex;justify-content:center;gap:14px;margin-bottom:16px}
+.hero-note{font-size:13px;color:var(--ink3)}
 
-  .wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 32px; position: relative; }
-  .mono { font-family: var(--mono); }
-  .gold { color: var(--gold); }
+/* 大产品画布（参考 Linear/Raycast 的精致产品界面演示框） */
+.canvas-stage{margin:56px auto 0;max-width:1120px;position:relative}
+.canvas-glow{position:absolute;inset:-40px 40px auto;height:260px;background:radial-gradient(closest-side,rgba(36,87,230,.10),transparent);pointer-events:none;z-index:0}
+.app-frame{position:relative;z-index:1;background:#fff;border:1px solid rgba(14,21,36,.10);border-radius:22px;box-shadow:0 40px 90px -40px rgba(14,21,36,.20),0 4px 16px -6px rgba(14,21,36,.06);overflow:hidden;text-align:left}
+.win-bar{height:42px;background:#FBFBFA;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:7px}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#E4E4E0;display:inline-block}
+.win-bar .url{margin-left:14px;font-size:12px;color:var(--ink3);background:#F1F1EE;padding:3px 12px;border-radius:6px;letter-spacing:0}
+.app-body{display:grid;grid-template-columns:64px 1fr 340px;min-height:470px}
+.rail{background:#FAFAF8;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:20px;gap:18px}
+.rail .ri{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:16px;color:var(--ink3)}
+.rail .ri.on{background:#EDF2FF;color:var(--blue)}
+.main-c{padding:36px 38px;background:#FFFFFF}
+.mc-kicker{font-size:12px;color:var(--ink3);margin-bottom:8px}
+.mc-title{font-size:26px;font-weight:650;letter-spacing:-.03em;margin-bottom:20px}
+.cmd-box{border:1px solid rgba(36,87,230,.28);box-shadow:0 0 0 4px rgba(36,87,230,.05);border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.cmd-box span{font-size:15px;color:var(--ink);font-weight:500}
+.cmd-box .cmd-send{background:var(--ink);color:#fff;font-size:12px;padding:7px 14px;border-radius:99px}
+.flow-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;background:#FCFCFB}
+.fc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fc-top b{font-size:14px;font-weight:600}
+.fc-tag{font-size:11px;color:#15803D;background:rgba(21,128,61,.08);padding:3px 9px;border-radius:99px;font-weight:600}
+.pipes{display:flex;gap:6px;margin-bottom:10px}
+.pipes i{height:4px;flex:1;border-radius:4px;background:#2457E6}.pipes i.dim{background:#E6E9F0}
+.fc-desc{font-size:12px;color:var(--ink2);line-height:1.55}
+.side-p{background:#FAFAF8;border-left:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column}
+.side-p h4{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:16px}
+.phone-frame{width:176px;height:312px;margin:0 auto;border-radius:24px;border:6px solid #171C28;background:linear-gradient(160deg,#14284A,#2457E6 65%,#7BA7FF);position:relative;overflow:hidden;box-shadow:0 20px 40px -24px rgba(36,87,230,.45);padding:20px 14px;color:#fff}
+.phone-frame .pf-tag{font-size:9px;background:rgba(255,255,255,.2);display:inline-block;padding:2px 7px;border-radius:99px;margin-bottom:12px}
+.phone-frame .pf-big{font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.02em;margin-bottom:14px}
+.phone-frame .pf-card{background:rgba(255,255,255,.92);color:#111827;border-radius:10px;padding:8px 10px;font-size:10px;font-weight:600;margin-bottom:7px}
+.sync-pills{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.sync-pill{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 12px}
+.sync-pill i{width:7px;height:7px;border-radius:50%;background:#22C55E;display:inline-block}
 
-  /* Top navigation */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(10, 14, 23, 0.78);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
-  .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; flex-shrink: 0; }
-  .brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
-  .brand-name { font-size: 19px; font-weight: 700; letter-spacing: 0; }
-  .brand-name span { color: var(--gold); font-weight: 600; margin-left: 4px; }
-  .brand-ver {
-    font-family: var(--mono); font-size: 11px; color: var(--gold);
-    border: 1px solid rgba(229, 181, 103, 0.28); background: rgba(229, 181, 103, 0.08);
-    padding: 2px 8px; border-radius: 999px; margin-left: 4px;
-  }
-  .nav-links { display: flex; align-items: center; gap: 6px; }
-  .nav-links a {
-    color: var(--muted); font-size: 14px; padding: 0 14px; min-height: 44px;
-    display: inline-flex; align-items: center; border-radius: 10px;
-    transition: color 200ms ease, background 200ms ease;
-  }
-  .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
-  .nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-  .lang-toggle {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    min-height: 44px; padding: 0 14px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
-    font-size: 13px; transition: border-color 200ms ease, background 200ms ease;
-  }
-  .lang-toggle:hover { border-color: rgba(229, 181, 103, 0.4); background: rgba(229, 181, 103, 0.06); }
-  .lang-opt { color: var(--dim); font-weight: 600; padding: 2px 6px; border-radius: 999px; transition: color 200ms ease, background 200ms ease; }
-  .lang-opt.active { color: #14100A; background: var(--gold); }
-  .lang-div { color: var(--dim); }
-  .nav-cta {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; padding: 0 18px; border-radius: 10px;
-    background: rgba(229, 181, 103, 0.12); color: var(--gold);
-    border: 1px solid rgba(229, 181, 103, 0.3); font-size: 14px; font-weight: 600;
-    transition: background 200ms ease, transform 200ms ease;
-  }
-  .nav-cta:hover { background: rgba(229, 181, 103, 0.2); transform: translateY(-1px); }
+/* 三大顾客场景 */
+.section{padding:110px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-kicker{font-size:13px;font-weight:650;color:var(--blue);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:44px;font-weight:650;letter-spacing:-.035em;line-height:1.15;margin-bottom:16px}
+.sec-sub{font-size:18px;color:var(--ink2);line-height:1.6}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.c3{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 30px;display:flex;flex-direction:column;min-height:330px}
+.c3-num{font-size:13px;font-weight:650;color:var(--ink3);margin-bottom:28px}
+.c3 h3{font-size:23px;font-weight:650;letter-spacing:-.025em;line-height:1.3;margin-bottom:12px}
+.c3 p{font-size:15px;color:var(--ink2);line-height:1.65}
+.c3-art{margin-top:auto;padding-top:26px}
+.art-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:550;margin:4px 6px 4px 0}
 
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding: 76px 0 64px; border-bottom: 1px solid var(--line); }
-  .hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-  #starCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-grid-bg {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(124, 184, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(124, 184, 255, 0.045) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 30%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 30%, transparent 100%);
-  }
-  .hero-glow {
-    position: absolute; width: 760px; height: 520px; right: -80px; top: 20px;
-    background: radial-gradient(ellipse at center, rgba(229, 181, 103, 0.11) 0%, rgba(124, 184, 255, 0.05) 42%, transparent 72%);
-    filter: blur(10px);
-  }
-  .hero-grid {
-    display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
-    gap: 48px; align-items: center; position: relative; z-index: 1;
-  }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
-    padding: 7px 14px; border-radius: 999px; font-size: 13px; color: #E8D3AC;
-    background: rgba(229, 181, 103, 0.08); border: 1px solid rgba(229, 181, 103, 0.24);
-    margin-bottom: 26px;
-  }
-  .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(229, 181, 103, 0.85); flex-shrink: 0; }
-  .hero h1 {
-    font-size: 58px; line-height: 1.16; font-weight: 800; letter-spacing: 0;
-    margin-bottom: 16px; overflow-wrap: break-word;
-  }
-  .hero h1 .line { display: block; }
-  html[lang="en"] .hero h1 { font-size: 48px; line-height: 1.22; }
-  .text-gold {
-    color: var(--gold);
-    background: linear-gradient(180deg, #F5D394 0%, #E5B567 55%, #C9923B 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-en-sub {
-    font-family: var(--mono); font-size: 14px; color: var(--blue); letter-spacing: 0;
-    margin-bottom: 20px; opacity: 0.92;
-  }
-  .hero-lead { font-size: 17px; color: var(--muted); line-height: 1.8; max-width: 560px; margin-bottom: 32px; }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 38px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 52px; padding: 0 24px; border-radius: 12px; font-size: 16px; font-weight: 700;
-    border: 1px solid transparent; transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background 200ms ease;
-    text-align: center;
-  }
-  .btn svg { width: 19px; height: 19px; flex-shrink: 0; }
-  .btn-gold {
-    background: linear-gradient(180deg, #F0C57E 0%, #DDA94F 100%);
-    color: #16120A; box-shadow: 0 10px 34px rgba(229, 181, 103, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  }
-  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(229, 181, 103, 0.34); }
-  .btn-ghost {
-    background: rgba(255, 255, 255, 0.03); color: var(--text); border-color: var(--line);
-  }
-  .btn-ghost:hover { border-color: rgba(229, 181, 103, 0.4); background: rgba(229, 181, 103, 0.06); transform: translateY(-2px); }
-  .hero-stats {
-    display: grid; grid-template-columns: 1.28fr 1.05fr 1.08fr 1fr; gap: 16px;
-    padding-top: 26px; border-top: 1px solid var(--line); max-width: 580px;
-  }
-  .stat-val { font-size: 20px; font-weight: 800; color: var(--text); font-family: var(--mono); margin-bottom: 4px; white-space: nowrap; }
-  .stat-val em { font-style: normal; color: var(--gold); }
-  .stat-lbl { font-size: 12px; color: var(--dim); line-height: 1.45; }
+/* 跨设备浅色横幅（类比 Apple 横幅） */
+.band{background:#FFFFFF;border:1px solid var(--line);border-radius:32px;padding:64px 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.band h2{font-size:38px}
+.band-steps{display:flex;flex-direction:column;gap:14px}
+.bstep{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--bg);border-radius:16px;font-size:15px;font-weight:550}
+.bstep span.n{width:26px;height:26px;border-radius:50%;background:#111827;color:#fff;font-size:12px;display:grid;place-items:center;flex-shrink:0}
 
-  /* Hero showcase card */
-  .showcase-wrap { position: relative; }
-  .showcase-halo {
-    position: absolute; inset: -24px -18px -28px 18px; border-radius: 28px;
-    background: radial-gradient(circle at 65% 30%, rgba(229, 181, 103, 0.16), rgba(124, 184, 255, 0.05) 55%, transparent 78%);
-    filter: blur(22px); pointer-events: none;
-  }
-  .deck-card {
-    position: absolute; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(15, 22, 38, 0.65); pointer-events: none;
-  }
-  .deck-1 { left: 14px; right: -10px; top: 14px; bottom: -12px; }
-  .deck-2 { left: 28px; right: -20px; top: 28px; bottom: -24px; background: rgba(12, 18, 30, 0.4); }
-  .window-card {
-    position: relative; border-radius: 18px; overflow: hidden;
-    background: var(--card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(229, 181, 103, 0.06), 0 0 50px rgba(229, 181, 103, 0.06);
-  }
-  .win-bar {
-    display: flex; align-items: center; gap: 12px; padding: 11px 16px;
-    background: rgba(11, 16, 27, 0.92); border-bottom: 1px solid var(--line); min-height: 46px;
-  }
-  .win-dots { display: inline-flex; gap: 6px; flex-shrink: 0; }
-  .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-  .win-dots i:nth-child(1) { background: #D97066; }
-  .win-dots i:nth-child(2) { background: #E5B567; }
-  .win-dots i:nth-child(3) { background: #6FBF8B; }
-  .win-title {
-    font-family: var(--mono); font-size: 12px; color: var(--muted);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;
-  }
-  .win-badge { font-size: 11px; color: var(--gold); border: 1px solid rgba(229, 181, 103, 0.26); padding: 1px 8px; border-radius: 6px; flex-shrink: 0; }
-  .shot-tabs {
-    display: flex; align-items: center; gap: 8px; padding: 10px 14px;
-    background: rgba(13, 19, 32, 0.88); border-bottom: 1px solid var(--line); flex-wrap: wrap;
-  }
-  .hero-tab, .viral-tab {
-    min-height: 44px; padding: 0 15px; border-radius: 10px; font-size: 13px; font-weight: 600;
-    background: transparent; border: 1px solid transparent; color: var(--muted);
-    transition: color 200ms ease, background 200ms ease, border-color 200ms ease;
-  }
-  .hero-tab:hover, .viral-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
-  .hero-tab.active, .viral-tab.active {
-    color: var(--gold); background: rgba(229, 181, 103, 0.12); border-color: rgba(229, 181, 103, 0.34);
-  }
-  .shot-trigger {
-    display: block; width: 100%; padding: 0; border: 0; background: #0C111C;
-    position: relative; text-align: left; cursor: zoom-in;
-  }
-  .shot-trigger img { width: 100%; height: auto; transition: opacity 200ms ease, transform 400ms ease; }
-  .shot-trigger:hover img { opacity: 0.93; }
-  .zoom-hint {
-    position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 11px; border-radius: 8px; font-size: 12px; color: #E9EEF7;
-    background: rgba(10, 14, 23, 0.78); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.14);
-    pointer-events: none;
-  }
-  .float-telemetry {
-    position: relative; margin: -36px 18px 16px auto; width: max-content; max-width: calc(100% - 36px);
-    background: rgba(15, 21, 35, 0.9); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(229, 181, 103, 0.26); border-radius: 12px; padding: 10px 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); z-index: 2;
-  }
-  .tele-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 11px; color: var(--muted); margin-bottom: 7px; }
-  .tele-top strong { color: var(--gold); font-family: var(--mono); font-weight: 600; font-size: 12px; }
-  .seg-bar { display: flex; height: 7px; border-radius: 99px; overflow: hidden; width: 268px; max-width: 100%; }
-  .seg-bar span:nth-child(1) { width: 12%; background: #E5B567; }
-  .seg-bar span:nth-child(2) { width: 41%; background: #8FB8E8; }
-  .seg-bar span:nth-child(3) { width: 22%; background: #6FCF97; }
-  .seg-bar span:nth-child(4) { width: 12%; background: #E89B4C; }
-  .seg-bar span:nth-child(5) { width: 13%; background: #7E8698; }
+/* 隐私与下载 */
+.privacy{text-align:center;max-width:680px;margin:0 auto}
+.dl-band{background:var(--ink);color:#fff;border-radius:32px;padding:64px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.dl-band h2{color:#fff;font-size:40px;margin-bottom:10px}
+.dl-band p{color:rgba(255,255,255,.7);font-size:16px;margin-bottom:6px}
+.dl-band .btn-ink{background:#fff;color:var(--ink)}
+.dl-band .btn-ink:hover{background:#EEF2F6}
+.footer{padding:36px 0 48px;font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:64px}
 
-  /* Ribbon */
-  .ribbon { border-bottom: 1px solid var(--line); background: rgba(13, 19, 32, 0.65); }
-  .ribbon-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 26px; padding: 20px 32px; }
-  .ribbon-item { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  .ribbon-item::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.8; }
+@media(max-width:900px){
+  h1[style]{white-space:normal!important;font-size:38px!important}.nav-links{display:none}.hero-sub{font-size:17px}
+  .app-body{grid-template-columns:1fr}.rail,.side-p{display:none}
+  .cards3{grid-template-columns:1fr}.band{grid-template-columns:1fr;padding:36px 26px}
+  .dl-band{flex-direction:column;text-align:center;padding:42px 26px}h2{font-size:32px}
+}
 
-  /* Sections */
-  .section { padding: 104px 0; position: relative; border-bottom: 1px solid var(--line); }
-  .section-alt { background: linear-gradient(180deg, rgba(15, 22, 38, 0.55) 0%, rgba(10, 14, 23, 0) 100%); }
-  .sec-head { max-width: 760px; margin-bottom: 48px; }
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; }
-  .sec-head h2 { font-size: 40px; line-height: 1.25; font-weight: 800; margin-bottom: 16px; overflow-wrap: break-word; }
-  .sec-head p { font-size: 17px; color: var(--muted); line-height: 1.75; }
+.btn-line-sm{min-height:44px;padding:10px 20px;font-size:14px}
+.copy-btn{min-height:44px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.copy-btn:disabled{opacity:.55;cursor:default}
+.dl-gridbox{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.dl-meta{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 24px}
+.dl-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.dl-row:last-child{border-bottom:none}
+.dl-row .lbl{color:rgba(255,255,255,.65)}
+.dl-row .val{color:#fff;font-weight:600}
+.faq-wrap{max-width:820px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.faq-item summary{font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item p{margin-top:10px;font-size:14px;line-height:1.7;color:var(--ink2)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:11px 20px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+h1 .line{display:block;white-space:nowrap}
+@media(max-width:900px){h1{font-size:40px!important}h1 .line{white-space:normal}.dl-gridbox{grid-template-columns:1fr}}
 
-  /* Pipeline timeline */
-  .pipeline-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-bottom: 36px; position: relative; }
-  .step-card {
-    position: relative; padding: 26px 22px 24px; border-radius: 16px;
-    background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(20px);
-    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-  }
-  .step-card:hover { transform: translateY(-4px); border-color: rgba(229, 181, 103, 0.36); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32); }
-  .step-num {
-    display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
-    border-radius: 11px; background: rgba(229, 181, 103, 0.13); color: var(--gold);
-    font-family: var(--mono); font-weight: 700; font-size: 15px; border: 1px solid rgba(229, 181, 103, 0.28);
-    margin-bottom: 18px;
-  }
-  .step-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
-  .step-card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
-  .step-tag { display: inline-block; font-size: 12px; color: var(--blue); background: var(--blue-soft); padding: 3px 9px; border-radius: 6px; }
-
-  /* Viral showcase split */
-  .viral-split { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
-  .glass-panel {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  }
-  .inspector { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
-  .inspector-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .inspector-head h3 { font-size: 16px; font-weight: 700; }
-  .pill-live { font-size: 11px; font-family: var(--mono); color: var(--mint); background: rgba(111, 207, 151, 0.1); border: 1px solid rgba(111, 207, 151, 0.26); border-radius: 99px; padding: 3px 10px; }
-  .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .kv-box { background: rgba(10, 14, 23, 0.55); border: 1px solid var(--line); border-radius: 11px; padding: 12px; }
-  .kv-box .k { font-size: 12px; color: var(--dim); margin-bottom: 4px; }
-  .kv-box .v { font-size: 20px; font-weight: 800; font-family: var(--mono); color: var(--text); }
-  .kv-box .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .ratio-title { font-size: 13px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
-  .ratio-bar { display: flex; height: 24px; border-radius: 8px; overflow: hidden; font-size: 11px; font-weight: 700; color: #10151F; line-height: 24px; text-align: center; }
-  .ratio-bar span:nth-child(1) { width: 12%; background: #E5B567; }
-  .ratio-bar span:nth-child(2) { width: 41%; background: #9AC0EE; }
-  .ratio-bar span:nth-child(3) { width: 22%; background: #6FCF97; }
-  .ratio-bar span:nth-child(4) { width: 12%; background: #E89B4C; }
-  .ratio-bar span:nth-child(5) { width: 13%; background: #A7B0C2; }
-  .ratio-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: var(--muted); margin-top: 9px; }
-  .note-card { background: rgba(229, 181, 103, 0.06); border: 1px solid rgba(229, 181, 103, 0.18); border-radius: 11px; padding: 12px 14px; font-size: 13px; color: #E8D8B8; line-height: 1.65; }
-  .file-row { background: rgba(10, 14, 23, 0.6); border: 1px solid var(--line); border-radius: 9px; padding: 9px 12px; font-family: var(--mono); font-size: 12px; color: var(--blue); overflow-wrap: anywhere; }
-  .style-tags-block { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
-  .style-tags-label { font-size: 12px; color: var(--dim); margin-bottom: 10px; }
-  .style-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .style-pill { font-size: 12px; color: #EAD3A7; background: rgba(229, 181, 103, 0.09); border: 1px solid rgba(229, 181, 103, 0.22); border-radius: 999px; padding: 4px 11px; }
-
-  /* Workflows section */
-  .wf-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
-  .feature-list { list-style: none; padding: 0; margin: 0 0 26px; display: flex; flex-direction: column; gap: 16px; }
-  .feature-list li { display: flex; gap: 13px; align-items: flex-start; }
-  .check-icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; color: var(--gold); }
-  .feature-list strong { display: block; font-size: 16px; color: var(--text); margin-bottom: 2px; }
-  .feature-list span { font-size: 14px; color: var(--muted); line-height: 1.65; }
-  .budget-card { padding: 20px 22px; border-radius: 14px; border: 1px solid rgba(229, 181, 103, 0.26); background: rgba(229, 181, 103, 0.06); }
-  .budget-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; margin-bottom: 10px; flex-wrap: wrap; }
-  .budget-top strong { color: var(--gold); font-family: var(--mono); font-size: 15px; }
-  .meter { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; margin-bottom: 12px; }
-  .meter-fill { height: 100%; width: 18%; background: linear-gradient(90deg, #D4A24C, #F2CD86); border-radius: 99px; }
-  .budget-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-  .wf-right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-  .code-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(124, 184, 255, 0.18); background: #0C1220; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38); }
-  .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; background: #101829; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .code-bar-title { font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .code-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .code-chip { font-size: 11px; font-family: var(--mono); padding: 2px 9px; border-radius: 99px; background: rgba(124, 184, 255, 0.1); color: var(--blue); border: 1px solid rgba(124, 184, 255, 0.22); }
-  .code-chip.gold-chip { background: rgba(229, 181, 103, 0.1); color: var(--gold); border-color: rgba(229, 181, 103, 0.24); }
-  .code-scroll { overflow-x: auto; padding: 16px 0; max-width: 100%; }
-  .code-lines { font-family: var(--mono); font-size: 13px; line-height: 1.75; min-width: 430px; }
-  .code-line { display: flex; padding: 0 18px; white-space: pre; }
-  .code-line:hover { background: rgba(255, 255, 255, 0.03); }
-  .ln { width: 30px; flex-shrink: 0; color: #46536B; user-select: none; }
-  .tok-key { color: #9CC5FA; }
-  .tok-str { color: #E5C07B; }
-  .tok-num { color: #E5B567; font-weight: 700; }
-  .tok-punc { color: #8B98B0; }
-
-  /* Trust section */
-  .compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 32px; }
-  .compare-card {
-    border-radius: 18px; background: var(--card); border: 1px solid var(--line); padding: 26px 24px;
-    display: flex; flex-direction: column; transition: transform 200ms ease, border-color 200ms ease;
-  }
-  .compare-card:hover { transform: translateY(-4px); border-color: rgba(229, 181, 103, 0.34); }
-  .compare-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 20px; }
-  .vs-block { border-radius: 12px; padding: 15px 16px; margin-bottom: 12px; }
-  .vs-good { background: rgba(229, 181, 103, 0.08); border: 1px solid rgba(229, 181, 103, 0.24); }
-  .vs-bad { background: rgba(255, 255, 255, 0.025); border: 1px solid var(--line); margin-bottom: 0; margin-top: auto; }
-  .vs-label { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
-  .vs-good .vs-label { color: var(--gold); }
-  .vs-bad .vs-label { color: var(--dim); }
-  .vs-block p { font-size: 14px; line-height: 1.7; color: var(--text); }
-  .vs-bad p { color: var(--muted); font-size: 13px; }
-  .evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-  .evi-card { overflow: hidden; transition: transform 200ms ease, border-color 200ms ease; }
-  .evi-card:hover { transform: translateY(-4px); border-color: rgba(229, 181, 103, 0.32); }
-  .evi-body { padding: 20px 22px 22px; }
-  .evi-body h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-  .evi-body p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-
-  /* Download section */
-  .dl-panel {
-    position: relative; overflow: hidden; border-radius: 24px; padding: 44px;
-    background: linear-gradient(160deg, rgba(24, 33, 53, 0.92) 0%, rgba(14, 20, 34, 0.95) 100%);
-    border: 1px solid rgba(229, 181, 103, 0.26);
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5), 0 0 80px rgba(229, 181, 103, 0.06) inset;
-  }
-  .dl-panel::before {
-    content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(229, 181, 103, 0.85), transparent);
-  }
-  .dl-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; position: relative; z-index: 1; }
-  .dl-panel h2 { font-size: 36px; line-height: 1.25; font-weight: 800; margin-bottom: 14px; }
-  .dl-sub { font-size: 15px; color: var(--muted); margin-bottom: 26px; }
-  .dl-meta-table { background: rgba(8, 12, 21, 0.6); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px; margin-bottom: 24px; }
-  .dl-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .dl-meta-row:last-child { border-bottom: 0; }
-  .dl-meta-row .lbl { color: var(--dim); flex-shrink: 0; }
-  .dl-meta-row .val { font-family: var(--mono); color: var(--text); font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
-  .dl-meta-row .val.gold-val { color: var(--gold); }
-  .sha-wrap { display: flex; align-items: center; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
-  .copy-btn {
-    min-height: 44px; padding: 0 12px; border-radius: 9px; font-size: 12px; font-weight: 600;
-    background: rgba(229, 181, 103, 0.12); color: var(--gold); border: 1px solid rgba(229, 181, 103, 0.3);
-    transition: background 200ms ease;
-  }
-  .copy-btn:hover { background: rgba(229, 181, 103, 0.22); }
-  .copy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .dl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .dl-mirror { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; margin-bottom: 6px; }
-  .dl-status { font-size: 13px; color: var(--muted); line-height: 1.65; min-height: 22px; }
-  .install-steps { display: flex; flex-direction: column; gap: 14px; }
-  .inst-step { display: flex; gap: 16px; padding: 18px 20px; border-radius: 14px; background: rgba(10, 14, 23, 0.55); border: 1px solid var(--line); }
-  .inst-num { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--gold); line-height: 1.2; flex-shrink: 0; width: 32px; }
-  .inst-step h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-  .inst-step .en-line { font-size: 13px; color: var(--blue); margin-bottom: 5px; font-family: var(--mono); }
-  .inst-step p { font-size: 13px; color: var(--muted); line-height: 1.65; }
-
-  /* FAQ */
-  .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 920px; }
-  .faq-item { border-radius: 14px; background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: border-color 200ms ease; }
-  .faq-item[open] { border-color: rgba(229, 181, 103, 0.3); }
-  .faq-item summary {
-    list-style: none; cursor: pointer; padding: 18px 24px; min-height: 62px;
-    display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    font-size: 16px; font-weight: 600; color: var(--text);
-  }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-plus { font-family: var(--mono); font-size: 22px; color: var(--gold); line-height: 1; flex-shrink: 0; transition: transform 200ms ease; }
-  .faq-item[open] .faq-plus { transform: rotate(45deg); }
-  .faq-a { padding: 0 24px 20px; font-size: 14px; color: var(--muted); line-height: 1.8; }
-
-  /* Footer */
-  .footer { padding: 42px 0 48px; background: var(--bg-deep); }
-  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .footer-note { font-size: 13px; color: var(--dim); margin-top: 8px; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--muted); transition: color 200ms ease; }
-  .footer-links a:hover { color: var(--gold); }
-
-  /* Lightbox & Toast */
-  .lightbox {
-    position: fixed; inset: 0; z-index: 200; background: rgba(4, 7, 13, 0.88);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    display: flex; align-items: center; justify-content: center; padding: 32px;
-  }
-  .lightbox-dialog { position: relative; max-width: min(1320px, 96vw); width: 100%; display: flex; flex-direction: column; gap: 12px; }
-  .lightbox-img { width: 100%; max-height: 82vh; object-fit: contain; border-radius: 14px; border: 1px solid rgba(229, 181, 103, 0.3); background: #0B101B; box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8); }
-  .lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px; }
-  .lb-close { min-width: 44px; min-height: 44px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); font-size: 20px; color: var(--text); padding: 0 14px; }
-  .lb-close:hover { border-color: var(--gold); color: var(--gold); }
-  .toast {
-    position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); z-index: 300;
-    padding: 12px 22px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #16120A;
-    background: var(--gold); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none;
-    transition: opacity 200ms ease, transform 200ms ease;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  /* Responsive */
-  @media (max-width: 1080px) {
-    .hero-grid { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
-    .hero-copy { display: contents; }
-    .hero-copy .eyebrow { order: 1; align-self: flex-start; margin-bottom: 22px; }
-    .hero-copy h1 { order: 1; }
-    .hero-copy .hero-en-sub { order: 1; }
-    .hero-copy .hero-lead { order: 2; max-width: 680px; margin-top: 6px; }
-    .hero-copy .hero-actions { order: 3; margin-bottom: 30px; }
-    .showcase-wrap { order: 4; width: 100%; margin-bottom: 28px; }
-    .hero-copy .hero-stats { order: 5; max-width: 680px; width: 100%; }
-    .nav-links { display: none; }
-    .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .viral-split { grid-template-columns: minmax(0, 1fr); }
-    .wf-grid { grid-template-columns: minmax(0, 1fr); }
-    .compare-grid, .evidence-grid { grid-template-columns: minmax(0, 1fr); }
-    .dl-grid { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 640px) {
-    html[lang="en"] .hero h1 { font-size: 30px; }
-    .wrap { padding: 0 20px; }
-    .nav-inner { height: 64px; gap: 10px; }
-    .brand-ver { display: none; }
-    .brand-name { font-size: 17px; }
-    .nav-cta { padding: 0 13px; font-size: 13px; }
-    .lang-toggle { padding: 0 10px; gap: 5px; }
-    .hero { padding: 44px 0 48px; }
-    .hero h1 { font-size: 36px; line-height: 1.22; }
-    .hero-en-sub { font-size: 13px; letter-spacing: 0; }
-    .hero-lead { font-size: 15px; }
-    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .stat-val { font-size: 20px; }
-    .btn { width: 100%; padding: 0 18px; font-size: 15px; }
-    .deck-card { display: none; }
-    .float-telemetry { margin: -22px 10px 12px auto; padding: 8px 12px; }
-    .win-title { font-size: 11px; }
-    .ribbon-inner { padding: 18px 20px; justify-content: flex-start; gap: 10px 18px; }
-    .section { padding: 68px 0; }
-    .sec-head h2 { font-size: 29px; }
-    .sec-head p { font-size: 15px; }
-    .pipeline-grid { grid-template-columns: minmax(0, 1fr); }
-    .kv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dl-panel { padding: 26px 20px; border-radius: 20px; }
-    .dl-panel h2 { font-size: 28px; }
-    .dl-meta-row { align-items: flex-start; flex-wrap: wrap; }
-    .dl-meta-row .val { text-align: left; }
-    .sha-wrap { justify-content: flex-start; }
-    .faq-item summary { font-size: 15px; padding: 16px 18px; }
-    .faq-a { padding: 0 18px 18px; font-size: 14px; }
-    .lightbox { padding: 14px; }
-    .code-lines { min-width: 0; font-size: 12px; }
-    .code-line { white-space: normal; overflow-wrap: anywhere; }
-  }
-  @media (max-width: 380px) {
-    .hero h1 { font-size: 33px; }
-    .nav-cta { display: none; }
-  }
-</style>
-</head>
+[hidden]{display:none!important}
+</style></head>
 <body>
-
 <header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="Astil">
-      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="16" stroke="#E5B567" stroke-opacity="0.45" stroke-width="1.2"/>
-        <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-28 20 20)" stroke="#E5B567" stroke-opacity="0.7" stroke-width="1"/>
-        <path d="M20 7 L22.4 17.6 L33 20 L22.4 22.4 L20 33 L17.6 22.4 L7 20 L17.6 17.6 Z" fill="#E5B567"/>
-        <circle cx="31" cy="11" r="2" fill="#7CB8FF"/>
-      </svg>
-      <span class="brand-name">群星簿<span>Astil</span></span>
-      <span class="brand-ver">v0.3.26</span>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="26" fill="#111827"/><ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(-28 50 50)" stroke="#6EA8FF" stroke-width="5" opacity=".9"/><path d="M50 18 C53 34 62 44 80 50 C62 56 53 66 50 82 C47 66 38 56 20 50 C38 44 47 34 50 18Z" fill="#FFFFFF"/><path d="M22 70 C38 44 62 22 82 24" stroke="#2457E6" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+      Astill
     </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#viral" data-i18n="nav.viral">爆款复刻</a>
-      <a href="#workflows" data-i18n="nav.workflow">工作流学习</a>
-      <a href="#trust" data-i18n="nav.trust">为什么可信</a>
-      <a href="#faq" data-i18n="nav.faq">常见问题</a>
+    <nav class="nav-links">
+      <a href="#scenes" data-i18n="nav.scenes">能帮你做什么</a>
+      <a href="#devices" data-i18n="nav.devices">手机与手表</a>
+      <a href="#privacy" data-i18n="nav.privacy">数据在哪</a>
     </nav>
-    <div class="nav-right">
-      <button type="button" class="lang-toggle" id="langToggle" aria-label="中文 / EN">
-        <span class="lang-opt active" id="langZh">中文</span>
-        <span class="lang-div">/</span>
-        <span class="lang-opt" id="langEn">EN</span>
-      </button>
-      <a class="nav-cta" href="#download" data-i18n="nav.download">下载</a>
-    </div>
+    <div style="display:flex;gap:10px;align-items:center"><button type="button" id="langToggle" class="btn btn-line btn-sm" style="min-height:44px">EN</button><a class="btn btn-ink btn-sm" href="#download" style="min-height:44px" data-i18n="nav.download">下载</a></div>
   </div>
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero" id="heroSection">
-    <div class="hero-bg" aria-hidden="true">
-      <canvas id="starCanvas"></canvas>
-      <div class="hero-grid-bg"></div>
-      <div class="hero-glow"></div>
+  <section class="hero wrap">
+    <div class="eyebrow"><i></i> Windows 桌面版 · 本地优先 AI 工作系统</div>
+    <h1 id="heroTitle"><span class="line" data-i18n="hero.t1">说一句，</span><span class="line"><span data-i18n="hero.t2">剩下的交给</span> <span class="accent">Astill</span></span></h1>
+    <p class="hero-sub" data-i18n="hero.sub">剪视频、生成视频、做同款、把想法做成工具。复杂的方法它在后台自动配好，你只管看结果。</p>
+    <div class="hero-cta">
+      <a class="btn btn-ink" id="heroDownloadBtn" href="https://github.com/Lyluna/astil/releases" style="min-height:46px" data-i18n="hero.dl">下载 Windows 版</a>
+      <a class="btn btn-line" id="tryOnlineBtn" href="#scenes" style="min-height:46px" data-i18n="hero.try">看看它能做什么 ↓</a>
     </div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="pulse-dot"></span>
-          <span data-i18n="hero.eyebrow">本地优先的 AI 工作台 · 爆款复刻与工作流上线</span>
-        </div>
-        <h1 id="heroTitle">
-          <span class="line" data-i18n="hero.title1">看见爆款逻辑，</span>
-          <span class="line text-gold" data-i18n="hero.title2">一键拍出同款。</span>
-        </h1>
-        <p class="hero-en-sub" data-i18n="hero.enSub">Decode viral structure. Ship your remake. Keep data local.</p>
-        <p class="hero-lead" data-i18n="hero.lead">丢进一条抖音、小红书链接或本地 MP4，拆出钩子、五段节奏与爆款公式，换个主题直接产出 1080×1920 竖屏成片。把 X 长文学成工作流一键执行，核心原则锁死在 1500 字内，不撑爆上下文。</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" id="heroDownloadBtn" href="https://github.com/Lyluna/astil/releases">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="heroDownloadLabel">下载 Windows 安装包</span>
-          </a>
-          <a class="btn btn-ghost" href="#viral">
-            <span data-i18n="hero.ctaExplore">看拆解流水线</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <div class="stat-val">1080<em>×</em>1920</div>
-            <div class="stat-lbl" data-i18n="hero.s1">竖屏成片与工程</div>
-          </div>
-          <div>
-            <div class="stat-val">1500 <em>字</em></div>
-            <div class="stat-lbl" data-i18n="hero.s2">L0 字数硬封顶</div>
-          </div>
-          <div>
-            <div class="stat-val">100<em>%</em></div>
-            <div class="stat-lbl" data-i18n="hero.s3">离线语音不出本机</div>
-          </div>
-          <div>
-            <div class="stat-val">0 <em>CLI</em></div>
-            <div class="stat-lbl" data-i18n="hero.s4">纯 API 工具循环直跑</div>
-          </div>
-        </div>
-      </div>
+    <div class="hero-note" data-i18n="hero.note">免费使用 · 本地运行 · 你的记忆存在你自己的电脑上</div>
 
-      <div class="showcase-wrap">
-        <div class="showcase-halo"></div>
-        <div class="deck-card deck-1"></div>
-        <div class="deck-card deck-2"></div>
-        <div class="window-card">
-          <div class="win-bar">
-            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="win-title" id="heroWindowTitle">Astil · 爆款拆解与五段逻辑报告</div>
-            <div class="win-badge" data-i18n="hero.realBadge">真实界面</div>
+    <div class="canvas-stage">
+      <div class="canvas-glow"></div>
+      <div class="app-frame">
+        <div class="win-bar"><i></i><i></i><i></i><span class="url">Astill · 今天想办成什么？</span></div>
+        <div class="app-body">
+          <div class="rail">
+            <div class="ri on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><div class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div><div class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4.2 4.2 0 0 0 5.6-5.6l-2.7 2.7-2.1-2.1z"/></svg></div><div class="ri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="14" rx="3"/><path d="M9 5V2h6v3M9 19v3h6v-3M10 10l2 2 3-3"/></svg></div>
           </div>
-          <div class="shot-tabs" role="tablist" aria-label="Product screenshots">
-            <button type="button" class="hero-tab active" id="heroTabViral" data-hero-shot="viral" role="tab" aria-selected="true" data-i18n="hero.tabViral">爆款复刻</button>
-            <button type="button" class="hero-tab" id="heroTabWorkflows" data-hero-shot="workflows" role="tab" aria-selected="false" data-i18n="hero.tabWorkflows">工作流中心</button>
-            <button type="button" class="hero-tab" id="heroTabNebula" data-hero-shot="nebula" role="tab" aria-selected="false" data-i18n="hero.tabNebula">四层星云</button>
-          </div>
-          <button type="button" class="shot-trigger" id="heroShotBtn" data-full="assets/viral_report.jpg">
-            <img id="heroShotImg" src="assets/viral_report.jpg" alt="群星簿爆款拆解五段比例报告实拍" width="1280" height="836">
-            <span class="zoom-hint" data-i18n="shot.zoom">点击放大</span>
-          </button>
-          <div class="float-telemetry">
-            <div class="tele-top">
-              <span data-i18n="hero.teleLabel">实测五段节奏比例</span>
-              <strong id="heroTeleVal">12 · 41 · 22 · 12 · 13</strong>
+          <div class="main-c">
+            <div class="mc-kicker">无需挑工作流 · 自动配方法</div>
+            <div class="mc-title">今天想办成什么？</div>
+            <div class="cmd-box"><span>把这条抖音链接做成同款，换我自己的主题…</span><span class="cmd-send">开始办</span></div>
+            <div class="flow-card">
+              <div class="fc-top"><b>同款短视频制作</b><span class="fc-tag">正在生成成片</span></div>
+              <div class="pipes"><i></i><i></i><i></i><i class="dim"></i><i class="dim"></i></div>
+              <div class="fc-desc">已自动识别原片结构并写好分镜脚本 · 画面自动分流：讲解用动效，事实用佐证</div>
             </div>
-            <div class="seg-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="flow-card">
+              <div class="fc-top"><b>截图翻译小工具 · 第一版</b><span class="fc-tag" style="background:rgba(36,87,230,.1);color:#2457E6">等你试用点头</span></div>
+              <div class="pipes"><i></i><i></i><i class="dim"></i><i class="dim"></i><i class="dim"></i></div>
+              <div class="fc-desc">先做出「快捷键拉框、Esc 可取消」的最小版本 · 已在中途取消测试里通过</div>
+            </div>
           </div>
+          <aside class="side-p">
+            <h4>9:16 同款成片预览</h4>
+            <div class="phone-frame">
+              <span class="pf-tag">自动拆解 · 同款脚本</span>
+              <div class="pf-big">一句话，<br>事情自己往前跑。</div>
+              <div class="pf-card">✓ 镜头 01 · 钩子</div>
+              <div class="pf-card">✓ 镜头 02 · 代码动效演示</div>
+              <div class="pf-card">✓ 自动配音与字幕</div>
+            </div>
+            <div class="sync-pills">
+              <div class="sync-pill"><i></i> 电脑 · 主力执行中</div>
+              <div class="sync-pill"><i></i> 手机 · 审批随时可点</div>
+            </div>
+          </aside>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RIBBON -->
-  <div class="ribbon">
-    <div class="wrap ribbon-inner">
-      <span class="ribbon-item">OpenAI Compatible API</span>
-      <span class="ribbon-item">Local Ollama</span>
-      <span class="ribbon-item">whisper.cpp Offline ASR</span>
-      <span class="ribbon-item">Ghidra Headless</span>
-      <span class="ribbon-item">WinRT Offline TTS</span>
-      <span class="ribbon-item">SHA-256 Evidence Chain</span>
+  <section class="section wrap" id="scenes">
+    <div class="sec-head">
+      <div class="sec-kicker">SIMPLE BY DESIGN</div>
+      <h2 data-i18n="s1.h2">工具替你跑流程，你只说要什么。</h2>
+      <p class="sec-sub" data-i18n="s1.sub">剪辑、生成视频、写代码、查记忆——不用先背一堆专业名词，直接说要办成什么。</p>
     </div>
-  </div>
-
-  <!-- SECTION 1: VIRAL PIPELINE -->
-  <section class="section" id="viral">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">01 / VIRAL STUDIO PIPELINE</div>
-        <h2 data-i18n="viral.h2">把爆款拆成公式，再换成你的主题重拍</h2>
-        <p data-i18n="viral.sub">不用凭感觉抄结构。从原片拆出可复用的节奏比例、钩子类型和分镜台词，替换主题后在本机完成配音、字幕与成片封装。</p>
+    <div class="cards3">
+      <div class="c3">
+        <div class="c3-num">01</div>
+        <h3 data-i18n="c1.h3">链接丢进来，同款做出来</h3>
+        <p data-i18n="c1.p">抖音视频和图文笔记都能拆。自动抓结构、分流画面、写脚本配音出片，还能按你的批注只改不满意的那几镜。</p>
+        <div class="c3-art"><span class="art-pill">抖音视频 / 图文笔记</span><span class="art-pill">多风格代码动效</span></div>
       </div>
-
-      <div class="pipeline-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3 data-i18n="viral.s1t">丢链接或 MP4</h3>
-          <p data-i18n="viral.s1p">支持抖音、小红书分享口令或本地 MP4（≤60MB），也支持直接粘贴口播文案。</p>
-          <span class="step-tag" data-i18n="viral.s1tag">登录墙给本机 MP4 兜底</span>
-        </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3 data-i18n="viral.s2t">拆五段钩子与比例</h3>
-          <p data-i18n="viral.s2p">离线 ASR 识别人声，拆出钩子类型、语速、镜头节奏与首尾相接的五段比例。</p>
-          <span class="step-tag" data-i18n="viral.s2tag">真实离线 ASR 实测</span>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3 data-i18n="viral.s3t">换题改写分镜台词</h3>
-          <p data-i18n="viral.s3p">输入新主题，沿用原片爆款骨架生成同款分镜；每镜台词和大字都能改。</p>
-          <span class="step-tag" data-i18n="viral.s3tag">改完直接重出片</span>
-        </div>
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <h3 data-i18n="viral.s4t">配音字幕运镜出成片</h3>
-          <p data-i18n="viral.s4p">离线中文配音 + 动效画面一键产出竖屏 MP4，附 SRT 字幕与时间线工程。</p>
-          <span class="step-tag" data-i18n="viral.s4tag">1080×1920 ffprobe 核验</span>
-        </div>
+      <div class="c3">
+        <div class="c3-num">02</div>
+        <h3 data-i18n="c2.h3">素材交进去，成片剪出来</h3>
+        <p data-i18n="c2.p">自动剪掉气口停顿和口头禅、识别字幕、配音配乐导出 MP4，还能生成剪映草稿让你继续精修。</p>
+        <div class="c3-art"><span class="art-pill">最小可用切片</span><span class="art-pill">实测证据交付</span></div>
       </div>
-
-      <div class="viral-split">
-        <div class="glass-panel" style="overflow: hidden;">
-          <div class="win-bar">
-            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="win-title" id="viralWindowTitle">Astil · 爆款逻辑报告与五段比例</div>
-            <div class="win-badge" data-i18n="hero.realBadge">真实界面</div>
-          </div>
-          <div class="shot-tabs" role="tablist" aria-label="Viral studio screenshots">
-            <button type="button" class="viral-tab" id="viralTabStudio" data-viral-shot="studio" role="tab" aria-selected="false" data-i18n="viral.tabStudio">复刻工作台</button>
-            <button type="button" class="viral-tab active" id="viralTabReport" data-viral-shot="report" role="tab" aria-selected="true" data-i18n="viral.tabReport">拆解报告</button>
-            <button type="button" class="viral-tab" id="viralTabResult" data-viral-shot="result" role="tab" aria-selected="false" data-i18n="viral.tabResult">成片与工程</button>
-          </div>
-          <button type="button" class="shot-trigger" id="viralShotBtn" data-full="assets/viral_report.jpg">
-            <img id="viralMainImg" src="assets/viral_report.jpg" alt="爆款逻辑报告五段比例与节奏拆解实拍" width="1280" height="836" loading="lazy">
-            <span class="zoom-hint" data-i18n="shot.zoom">点击放大</span>
-          </button>
-        </div>
-
-        <div class="glass-panel inspector">
-          <div id="inspectorStudio" hidden>
-            <div class="inspector-head">
-              <h3 data-i18n="viral.ins1h">一句话给爆款，一句话换主题</h3>
-              <span class="pill-live">STUDIO</span>
-            </div>
-            <div class="kv-grid" style="margin-top: 14px;">
-              <div class="kv-box"><div class="k" data-i18n="viral.inK1">输入方式</div><div class="v" style="font-size: 17px;">Link / MP4</div><div class="s" data-i18n="viral.inS1">支持整段分享口令识别</div></div>
-              <div class="kv-box"><div class="k" data-i18n="viral.inK2">链接解析预算</div><div class="v">≤45s</div><div class="s" data-i18n="viral.inS2">超时即给替代路径</div></div>
-            </div>
-            <div class="note-card" style="margin-top: 14px;" data-i18n="viral.ins1note">遇到抖音/小红书登录墙不绕验证码，直接切换本地 MP4 或口播文案继续拆；可勾选模型精修台词，也可纯规则提取。</div>
-          </div>
-
-          <div id="inspectorReport">
-            <div class="inspector-head">
-              <h3 data-i18n="viral.ins2h">爆款逻辑报告 · 实测数据</h3>
-              <span class="pill-live" data-i18n="viral.realAsr">真实离线 ASR</span>
-            </div>
-            <div class="kv-grid" style="margin-top: 14px;">
-              <div class="kv-box"><div class="k" data-i18n="viral.kDur">原片时长</div><div class="v">31.9s</div><div class="s" data-i18n="viral.sDur">五段覆盖全片</div></div>
-              <div class="kv-box"><div class="k" data-i18n="viral.kSpeed">语速</div><div class="v">228</div><div class="s" data-i18n="viral.sSpeed">字/分 · 有效人声 121 字</div></div>
-              <div class="kv-box"><div class="k" data-i18n="viral.kCut">镜头节奏</div><div class="v">2.9s</div><div class="s" data-i18n="viral.sCut">中等节奏 · 口播画面同步</div></div>
-              <div class="kv-box"><div class="k" data-i18n="viral.kHook">钩子类型</div><div class="v" style="font-size: 17px;" data-i18n="viral.vHook">痛点提问</div><div class="s" data-i18n="viral.sHook">前 3 秒决定划走率</div></div>
-            </div>
-            <div style="margin-top: 14px;">
-              <div class="ratio-title"><span data-i18n="viral.ratioTitle">五段节奏比例（首尾相接）</span><span class="mono">12/41/22/12/13</span></div>
-              <div class="ratio-bar"><span>12%</span><span>41%</span><span>22%</span><span>12%</span><span>13%</span></div>
-              <div class="ratio-legend">
-                <span data-i18n="viral.r1">■ 钩子</span><span data-i18n="viral.r2">■ 痛点</span><span data-i18n="viral.r3">■ 干货</span><span data-i18n="viral.r4">■ 反转</span><span data-i18n="viral.r5">■ 号召</span>
-              </div>
-            </div>
-            <div class="note-card" style="margin-top: 14px;" data-i18n="viral.ins2note">钩子 12% 直接抛出反常识结论或扎心问题，痛点 41% 把困境讲透，再给干货、反转与行动号召——这套结构可存成爆款模板反复拍。</div>
-          </div>
-
-          <div id="inspectorResult" hidden>
-            <div class="inspector-head">
-              <h3 data-i18n="viral.ins3h">同款成片 · 交付清单</h3>
-              <span class="pill-live">1080×1920</span>
-            </div>
-            <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px;">
-              <div class="file-row">final.mp4 · 1080×1920</div>
-              <div class="file-row">subtitles.srt · UTF-8</div>
-              <div class="file-row">timeline_id · vp_78d44c2f8c77</div>
-            </div>
-            <div class="note-card" style="margin-top: 14px;" data-i18n="viral.ins3note">WinRT 离线中文配音（winrt_tts）配大字重点字幕与动效画面，经 ffprobe 严格核验；附 SRT 可直接进剪映二次精剪，或打开内置剪辑工作台修改。</div>
-          </div>
-
-          <div class="style-tags-block">
-            <div class="style-tags-label" data-i18n="viral.styleLabel">5 套视觉风格标签 · 自动跟随原片或指定重拍</div>
-            <div class="style-pills">
-              <span class="style-pill" data-i18n="viral.p1">极简卡片图解</span>
-              <span class="style-pill" data-i18n="viral.p2">大字金句冲击</span>
-              <span class="style-pill" data-i18n="viral.p3">数据对比图表</span>
-              <span class="style-pill" data-i18n="viral.p4">干货步骤拆解</span>
-              <span class="style-pill" data-i18n="viral.p5">自动跟随原片</span>
-            </div>
-          </div>
-        </div>
+      <div class="c3">
+        <div class="c3-num">03</div>
+        <h3 data-i18n="c3.h3">人不在电脑前，也能接管屏幕</h3>
+        <p data-i18n="c3.p">出门在外也能像 UU 远程一样实时看到电脑画面、点按操作，或者画个红圈让主星替你处理。</p>
+        <div class="c3-art"><span class="art-pill">手机一键批</span><span class="art-pill">抬腕消息批</span></div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: WORKFLOW LEARNER -->
-  <section class="section section-alt" id="workflows">
-    <div class="wrap wf-grid">
+  <section class="wrap" id="devices">
+    <div class="band">
       <div>
-        <div class="kicker">02 / LINK WORKFLOW LEARNER</div>
-        <h2 style="font-size: 38px; line-height: 1.28; font-weight: 800; margin-bottom: 16px;" data-i18n="wf.h2">刷到的干货链接，学成明天就能跑的工作流</h2>
-        <p style="font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 26px;" data-i18n="wf.lead">粘贴 X 长文、公众号文章、网页教程或 GitHub README，自动提炼原则、指标、步骤与验收标准，确认后一键派发到核心对话执行。</p>
-
-        <ul class="feature-list">
-          <li>
-            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.35"/><polyline points="16 9 10.5 14.5 8 12"/></svg>
-            <div><strong data-i18n="wf.f1t">结构化提炼，不是存一篇笔记</strong><span data-i18n="wf.f1p">输出原则、北极星指标、执行步骤与验收标准，附原始来源链接可追溯。</span></div>
-          </li>
-          <li>
-            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.35"/><polyline points="16 9 10.5 14.5 8 12"/></svg>
-            <div><strong data-i18n="wf.f2t">内置精选，开箱即用</strong><span data-i18n="wf.f2p">内置土豆姐「原则 · 目标 · 实证」三件套、Theo 代码库提速十步审计等精选工作流。</span></div>
-          </li>
-          <li>
-            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.35"/><polyline points="16 9 10.5 14.5 8 12"/></svg>
-            <div><strong data-i18n="wf.f3t">绝不自动污染库</strong><span data-i18n="wf.f3p">先预览提炼结果再确认入库；预览确认后才保存，L1 工作流按需调用不占日常上下文。</span></div>
-          </li>
-        </ul>
-
-        <div class="budget-card">
-          <div class="budget-top">
-            <span data-i18n="wf.l0Title">L0 常驻核心原则预算（防上下文腐化）</span>
-            <strong>23 / 1500 字</strong>
-          </div>
-          <div class="meter"><div class="meter-fill"></div></div>
-          <p data-i18n="wf.l0Desc">只有主动设为 L0 的核心原则才常驻注入，且 1500 字硬封顶（超限自动截断）；其余 L1 工作流只在运行那一刻调用，日常对话保持干净轻量。</p>
-        </div>
+        <div class="sec-kicker">REMOTE LIKE UU</div>
+        <h2 data-i18n="dev.h2">像 UU 远程一样，看见就能接管。</h2>
+        <p class="sec-sub" style="font-size:16px" data-i18n="dev.sub">实时看电脑屏幕、点按、打字、画红圈让主星代操。同一账号自动认出设备，不用你填地址和令牌。</p>
       </div>
-
-      <div class="wf-right">
-        <div class="glass-panel" style="overflow: hidden;">
-          <div class="win-bar">
-            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="win-title">Astil · 工作流学习与应用</div>
-            <div class="win-badge" data-i18n="hero.realBadge">真实界面</div>
-          </div>
-          <button type="button" class="shot-trigger" data-full="assets/workflows.jpg">
-            <img src="assets/workflows.jpg" alt="工作流学习中心内置精选工作流卡片实拍" width="1280" height="836" loading="lazy">
-            <span class="zoom-hint" data-i18n="shot.zoom">点击放大</span>
-          </button>
-        </div>
-
-        <div class="code-card">
-          <div class="code-bar">
-            <div class="code-bar-title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E5B567" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <span>extracted-workflow.json</span>
-            </div>
-            <div class="code-chips">
-              <span class="code-chip gold-chip" data-i18n="wf.cPrin">8 原则</span>
-              <span class="code-chip" data-i18n="wf.cSteps">10 步骤</span>
-              <span class="code-chip" data-i18n="wf.cAcc">验收标准</span>
-            </div>
-          </div>
-          <div class="code-scroll">
-            <div class="code-lines">
-              <div class="code-line"><span class="ln">1</span><span class="tok-punc">{</span></div>
-              <div class="code-line"><span class="ln">2</span><span>  <span class="tok-key">"source"</span><span class="tok-punc">:</span> <span class="tok-str">"https://x.com/.../status/..."</span><span class="tok-punc">,</span></span></div>
-              <div class="code-line"><span class="ln">3</span><span>  <span class="tok-key">"principles"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str" data-i18n="wf.codeP1">"原则一：先验证最小实证"</span><span class="tok-punc">, ...</span><span class="tok-punc">]</span><span class="tok-punc">,</span></span></div>
-              <div class="code-line"><span class="ln">4</span><span>  <span class="tok-key">"north_star"</span><span class="tok-punc">:</span> <span class="tok-str" data-i18n="wf.codeStar">"北极星指标 + 模块基线"</span><span class="tok-punc">,</span></span></div>
-              <div class="code-line"><span class="ln">5</span><span>  <span class="tok-key">"steps"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str" data-i18n="wf.codeS1">"01 定指标"</span><span class="tok-punc">, </span><span class="tok-str" data-i18n="wf.codeS2">"02 拆最小实测"</span><span class="tok-punc">, ...</span><span class="tok-punc">]</span><span class="tok-punc">,</span></span></div>
-              <div class="code-line"><span class="ln">6</span><span>  <span class="tok-key">"acceptance"</span><span class="tok-punc">:</span> <span class="tok-punc">[</span><span class="tok-str" data-i18n="wf.codeA1">"原则→指标→最小实测三关"</span><span class="tok-punc">, </span><span class="tok-str" data-i18n="wf.codeA2">"隐藏历史盲测收敛"</span><span class="tok-punc">]</span><span class="tok-punc">,</span></span></div>
-              <div class="code-line"><span class="ln">7</span><span>  <span class="tok-key">"context_policy"</span><span class="tok-punc">:</span> <span class="tok-punc">{</span> <span class="tok-key">"L0_budget_chars"</span><span class="tok-punc">:</span> <span class="tok-num">1500</span><span class="tok-punc">, </span><span class="tok-key">"L1_mode"</span><span class="tok-punc">:</span> <span class="tok-str">"on_demand"</span> <span class="tok-punc">}</span></span></div>
-              <div class="code-line"><span class="ln">8</span><span class="tok-punc">}</span></div>
-            </div>
-          </div>
-        </div>
+      <div class="band-steps">
+        <div class="bstep"><span class="n">1</span><span data-i18n="dev.s1">电脑装上 Astill，设备自动出现在列表里</span></div>
+        <div class="bstep"><span class="n">2</span><span data-i18n="dev.s2">手机扫一下屏幕上的码或点一下直达链接</span></div>
+        <div class="bstep"><span class="n">3</span><span data-i18n="dev.s3">实时画面直接投到手机，点哪控哪随时停止</span></div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: WHY TRUST -->
-  <section class="section" id="trust">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">03 / ARCHITECTURE &amp; TRUST</div>
-        <h2 data-i18n="trust.h2">为什么敢把活交给它</h2>
-        <p data-i18n="trust.sub">工具能干活只是底线，不绑架你的环境、不乱动你的文件、不偷传你的声音和数据，才配得上日常主力。</p>
-      </div>
-
-      <div class="compare-grid">
-        <div class="compare-card">
-          <h3 data-i18n="trust.c1h">纯 API 工具循环</h3>
-          <div class="vs-block vs-good">
-            <div class="vs-label">✓ <span data-i18n="trust.goodLbl">群星簿 Astil</span></div>
-            <p data-i18n="trust.c1g">填一个 OpenAI 兼容 API Key，或选本机 Ollama 模型，直接通过原生工具循环读写文件、跑命令干活。</p>
-          </div>
-          <div class="vs-block vs-bad">
-            <div class="vs-label">— <span data-i18n="trust.badLbl">常见方案</span></div>
-            <p data-i18n="trust.c1b">必须额外安装 CLI 客户端、配多套环境变量与依赖，壳套壳层层转接。</p>
-          </div>
-        </div>
-
-        <div class="compare-card">
-          <h3 data-i18n="trust.c2h">审批门看 diff 才落盘</h3>
-          <div class="vs-block vs-good">
-            <div class="vs-label">✓ <span data-i18n="trust.goodLbl">群星簿 Astil</span></div>
-            <p data-i18n="trust.c2g">所有写文件操作先弹审批卡展示 diff，你点头才执行；高危权限动作只有主人能批。</p>
-          </div>
-          <div class="vs-block vs-bad">
-            <div class="vs-label">— <span data-i18n="trust.badLbl">常见方案</span></div>
-            <p data-i18n="trust.c2b">一句话黑盒执行批量改写，改错了才发现文件已被覆盖，无法逐处把关。</p>
-          </div>
-        </div>
-
-        <div class="compare-card">
-          <h3 data-i18n="trust.c3h">离线语音与本地数据</h3>
-          <div class="vs-block vs-good">
-            <div class="vs-label">✓ <span data-i18n="trust.goodLbl">群星簿 Astil</span></div>
-            <p data-i18n="trust.c3g">内置 whisper.cpp 与 tiny 模型开箱可用，人声识别不出本机；规则包与记忆全部存在本机。</p>
-          </div>
-          <div class="vs-block vs-bad">
-            <div class="vs-label">— <span data-i18n="trust.badLbl">常见方案</span></div>
-            <p data-i18n="trust.c3b">语音先上传云端识别，记忆和规则散落在远端服务里，断网或停服就抓瞎。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="evidence-grid">
-        <div class="glass-panel evi-card">
-          <button type="button" class="shot-trigger" data-full="assets/nebula.jpg">
-            <img src="assets/nebula.jpg" alt="四层记忆星云全库召回可视化实拍" width="1280" height="836" loading="lazy">
-          </button>
-          <div class="evi-body">
-            <h3 data-i18n="trust.e1h">四层记忆星云 · 预算硬封顶</h3>
-            <p data-i18n="trust.e1p">L1–L4 分层记忆与预算守恒，四臂 RRF 可解释召回；全库星图可视化、点击看原文，一键填入对话。</p>
-          </div>
-        </div>
-        <div class="glass-panel evi-card">
-          <button type="button" class="shot-trigger" data-full="assets/reverse.jpg">
-            <img src="assets/reverse.jpg" alt="逆向取证哈希证据链实拍" width="1280" height="836" loading="lazy">
-          </button>
-          <div class="evi-body">
-            <h3 data-i18n="trust.e2h">逆向取证 · 块级哈希证据链</h3>
-            <p data-i18n="trust.e2p">Ghidra 无头反编译伪代码、安装包/ASAR 检索、破甲包五问解剖；硬实测与模型推断分栏，全部进哈希链。</p>
-          </div>
-        </div>
-        <div class="glass-panel evi-card">
-          <button type="button" class="shot-trigger" data-full="assets/cmdk.jpg">
-            <img src="assets/cmdk.jpg" alt="Ctrl K 全局命令面板与离线语音交办实拍" width="1280" height="836" loading="lazy">
-          </button>
-          <div class="evi-body">
-            <h3 data-i18n="trust.e3h">Alt+V 离线语音 · 说完直接办</h3>
-            <p data-i18n="trust.e3p">全局 Ctrl K 搜功能、Alt+V 唤起本机离线语音识别；支持只填进输入框听写模式，确认后再发送。</p>
-          </div>
-        </div>
-      </div>
+  <section class="section wrap" id="privacy">
+    <div class="privacy">
+      <div class="sec-kicker">LOCAL FIRST</div>
+      <h2 data-i18n="pv.h2">你的记忆，只属于你。</h2>
+      <p class="sec-sub" data-i18n="pv.sub">文件、规则、记忆账本都存在你自己的电脑里。多设备同步保留历史版本，误覆盖也能找回。</p>
     </div>
   </section>
 
-  <!-- SECTION 4: DOWNLOAD -->
-  <section class="section" id="download" style="border-bottom: 0;">
-    <div class="wrap">
-      <div class="dl-panel">
-        <div class="dl-grid">
-          <div>
-            <div class="kicker">DOWNLOAD ASTIL FOR WINDOWS</div>
-            <h2 data-i18n="dl.h2">把群星簿装回你的电脑</h2>
-            <p class="dl-sub" data-i18n="dl.sub">Windows 10 / 11 x64 原生桌面版。内嵌 Python 运行时与离线语音，装完配好模型就能干活。</p>
-
-            <div class="dl-meta-table">
-              <div class="dl-meta-row">
-                <span class="lbl" data-i18n="dl.versionLbl">当前版本</span>
-                <span class="val gold-val" id="dlVersion">v0.3.26</span>
-              </div>
-              <div class="dl-meta-row">
-                <span class="lbl" data-i18n="dl.sizeLbl">安装包大小</span>
-                <span class="val" id="dlSize">—</span>
-              </div>
-              <div class="dl-meta-row">
-                <span class="lbl">SHA-256</span>
-                <span class="sha-wrap">
-                  <span class="val" id="dlShaShort" style="font-size: 12px;" data-i18n="dl.shaPending">下载后可核对</span>
-                  <button type="button" class="copy-btn" id="copyShaBtn" disabled data-i18n="dl.copySha">复制哈希</button>
-                </span>
-              </div>
-            </div>
-
-            <div class="dl-actions">
-              <a class="btn btn-gold" id="mainDownloadBtn" href="https://github.com/Lyluna/astil/releases">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span id="mainDownloadLabel">下载 Windows 安装包</span>
-              </a>
-              <a class="btn btn-ghost" id="releasesBtn" href="https://github.com/Lyluna/astil/releases" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="dl.releasesBtn">查看 GitHub Releases</span>
-              </a>
-            </div>
-            <div>
-              <a class="dl-mirror" id="mirrorLink" href="https://github.com/Lyluna/astil/releases/latest/download/Astil_Windows_x64-setup.exe" target="_blank" rel="noopener noreferrer" hidden data-i18n="dl.mirrorLink">公网备用下载 (GitHub Releases)</a>
-            <div class="hash-verify-note" style="margin-top:14px;font-size:13px;color:rgba(235,240,250,0.65);line-height:1.6;">SHA-256 校验 / Verify checksum (Windows): <code style="color:#E5B567;font-family:Consolas,monospace;">certutil -hashfile "安装包路径.exe" SHA256</code></div>
-            </div>
-            <p class="dl-status" id="dlMeta">正在检测本机安装包状态…</p>
-          </div>
-
-          <div class="install-steps">
-            <div class="inst-step">
-              <div class="inst-num">1</div>
-              <div>
-                <h3 data-i18n="dl.i1h">运行安装包，中英文双语向导</h3>
-                <div class="en-line">Bilingual installer · Chinese &amp; English UI</div>
-                <p data-i18n="dl.i1p">双击下载好的 .exe 安装包，安装界面支持中英文切换，按提示一路下一步即可。</p>
-              </div>
-            </div>
-            <div class="inst-step">
-              <div class="inst-num">2</div>
-              <div>
-                <h3 data-i18n="dl.i2h">默认当前用户安装，免 UAC 提权</h3>
-                <div class="en-line">Per-user install · No admin rights needed</div>
-                <p data-i18n="dl.i2p">默认安装到当前用户目录，不弹管理员权限申请；桌面快捷方式开箱即有。</p>
-              </div>
-            </div>
-            <div class="inst-step">
-              <div class="inst-num">3</div>
-              <div>
-                <h3 data-i18n="dl.i3h">填一个 API Key 或选本地模型即用</h3>
-                <div class="en-line">Set API Key or local Ollama · Start building</div>
-                <p data-i18n="dl.i3p">首次启动填入 OpenAI 兼容 API Key（或连接本机 Ollama）即可对话干活；离线语音模型内置免下载。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <section class="section wrap" id="faq">
+    <div class="sec-head" style="margin:0 auto 32px;text-align:center;max-width:700px">
+      <div class="sec-kicker">QUESTIONS</div>
+      <h2 data-i18n="faq.h2">常见问题</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq-item"><summary data-i18n="faq1.q">手机和电脑怎么连？要在手机上看电脑屏幕吗？</summary><p data-i18n="faq1.a">登录同一账号设备会自动识别，扫一下电脑屏幕上的码就完成连接。打开实时看屏页即可看到电脑画面，点一下就是点击，也能打字或画红圈交给主星代操。</p></details>
+      <details class="faq-item"><summary data-i18n="faq2.q">不会剪辑、不会写代码能用吗？</summary><p data-i18n="faq2.a">能。工作流藏在后台自动匹配：你只要说「帮我把这段视频剪掉气口加上字幕」或「给我做一个关于××的短视频」，它自动选好方法并出结果。</p></details>
+      <details class="faq-item"><summary data-i18n="faq3.q">我的文件和记忆会被上传到云端吗？</summary><p data-i18n="faq3.a">记忆账本、规则文件默认保存在你自己的电脑上。只有调用云端大模型推理时按你选择的模型服务发送必要内容，离线语音识别在本机完成。</p></details>
+      <details class="faq-item"><summary data-i18n="faq4.q">剪辑和生成视频支持哪些方式？</summary><p data-i18n="faq4.a">支持本地视频自动去停顿加字幕导出 MP4、导出剪映草稿继续精修、代码动效短片、链接爆款同款拆解重做，以及接入 ComfyUI 后的漫剧分镜生产。</p></details>
+      <details class="faq-item"><summary data-i18n="faq5.q">安装和卸载麻烦吗？</summary><p data-i18n="faq5.a">Windows 安装向导支持简体中文与英文，默认装到当前用户目录无需管理员权限。覆盖安装自动保留你的配置与记忆。</p></details>
+      <details class="faq-item"><summary data-i18n="faq6.q">怎么确认下载的安装包没有被篡改？</summary><p>下载后核对 SHA-256：<code style="font-family:Consolas,monospace">certutil -hashfile "安装包路径.exe" SHA256</code>，结果应与下方哈希一致。</p></details>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section" id="faq" style="padding-top: 24px;">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">FAQ / HONEST ANSWERS</div>
-        <h2 data-i18n="faq.h2">常见问题，直说边界</h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary><span data-i18n="faq.q1">抖音 / 小红书链接遇到登录墙怎么办？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-a" data-i18n="faq.a1">链接解析设了 ≤45 秒硬预算，撞登录墙不绕验证码、不卡死，界面会直接给出「本地 MP4（≤60MB）」和「粘贴口播文案」两个替代入口，效果一样能拆五段比例和出同款。</div>
-        </details>
-        <details class="faq-item">
-          <summary><span data-i18n="faq.q2">语音识别真的离线吗？会不会上传录音？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-a" data-i18n="faq.a2">真的离线。内置 whisper.cpp 引擎和 tiny 模型开箱可用，人声识别全程在你电脑上完成，音频不上传云端；需要更高精度时可在设置里自行切换 Base / Small 模型。</div>
-        </details>
-        <details class="faq-item">
-          <summary><span data-i18n="faq.q3">我的记忆、规则包和 API Key 存在哪里？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-a" data-i18n="faq.a3">记忆库、规则包、爆款模板与配置都存在你的本机目录中（本地主权空间）。只有模型推理请求会发往你自己配置的 API 地址（或本机 Ollama 回环地址）。</div>
-        </details>
-        <details class="faq-item">
-          <summary><span data-i18n="faq.q4">安装需要管理员权限（UAC）吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-a" data-i18n="faq.a4">不需要。Windows 安装包默认按「当前用户」安装到用户目录，全程免 UAC 管理员提权，公司受限账号也能装。</div>
-        </details>
-        <details class="faq-item">
-          <summary><span data-i18n="faq.q5">英文界面怎么切换？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-a" data-i18n="faq.a5">点击本页右上角「中文 / EN」胶囊按钮即可一键切换官网中英文并记忆选择；安装包提供中英文双语安装界面，客户端界面支持英文使用。</div>
-        </details>
-        <details class="faq-item">
-          <summary><span data-i18n="faq.q6">必须另外安装 Claude Code 之类的 CLI 才能用吗？</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-a" data-i18n="faq.a6">完全不用。群星簿内置纯 API 工具循环，只要一个 OpenAI 兼容 API Key 或本机 Ollama 就能直接读写文件干活；写操作有审批门和 diff 预览，高权限操作仅限主人批准。</div>
-        </details>
+  <section class="wrap" id="download">
+    <div class="dl-band" style="flex-direction:column;align-items:stretch">
+      <div class="dl-gridbox">
+        <div>
+          <h2 data-i18n="dl.h2">现在就把 Astill 装回电脑。</h2>
+          <p data-i18n="dl.sub">Windows 10 / 11 · 中英文安装向导 · 本地优先运行</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+            <a class="btn btn-ink" id="mainDownloadBtn" href="https://github.com/Lyluna/astil/releases" style="background:#fff;color:#111827;min-height:46px"><span id="mainDownloadLabel">下载 Windows 安装包</span></a>
+            <a class="btn btn-line" id="releasesBtn" href="https://github.com/Lyluna/astil/releases" target="_blank" rel="noopener" data-i18n="dl.releases">Releases 页面</a>
+          </div>
+          <p id="dlMeta" style="margin-top:12px;font-size:12px;color:rgba(255,255,255,.65)">正在检测安装包版本…</p>
+          <a id="mirrorLink" class="btn btn-line btn-sm" href="https://github.com/Lyluna/astil/releases/latest/download/Astil_Windows_x64-setup.exe" target="_blank" rel="noopener" style="margin-top:10px" data-i18n="dl.mirror">公网备用下载</a>
+        </div>
+        <div class="dl-meta">
+          <div class="dl-row"><span class="lbl" data-i18n="dl.ver">当前版本</span><span class="val" id="dlVersion">v0.3.26</span></div>
+          <div class="dl-row"><span class="lbl" data-i18n="dl.size">大小</span><span class="val" id="dlSize">—</span></div>
+          <div class="dl-row"><span class="lbl">SHA-256</span><span class="val" id="dlShaShort" style="font-size:11px">待检测</span></div>
+          <div style="margin-top:10px"><button type="button" class="copy-btn" id="copyShaBtn" disabled data-i18n="dl.copySha">复制哈希</button></div>
+        </div>
       </div>
     </div>
+    <div class="footer">
+      <span>Astill</span>
+      <a href="https://github.com/Lyluna/astil" target="_blank" rel="noopener">GitHub Releases ↗</a>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
   </section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div>
-      <div class="brand-name" style="font-size: 18px;">群星簿<span style="color: var(--gold);"> Astil</span></div>
-      <div class="footer-note" data-i18n="footer.note">本地优先 · 证据可溯 · 每一颗星都在替你干活</div>
-    </div>
-    <div class="footer-links">
-      <a href="https://github.com/Lyluna/astil" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/Lyluna/astil/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-      <a href="#download" data-i18n="nav.download">下载</a>
-      <a href="#top" data-i18n="footer.top">回到顶部</a>
-    </div>
-  </div>
-</footer>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
-  <div class="lightbox-dialog">
-    <div class="lightbox-bar">
-      <span id="lightboxCaption">界面实拍</span>
-      <button type="button" class="lb-close" id="lightboxClose" aria-label="Close">×</button>
-    </div>
-    <img class="lightbox-img" id="lightboxImg" src="assets/viral.jpg" alt="界面大图预览">
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function () {
   'use strict';
-
   var RELEASES_LATEST_EXE = "https://github.com/Lyluna/astil/releases/latest/download/Astil_Windows_x64-setup.exe";
   var RELEASES_PAGE = "https://github.com/Lyluna/astil/releases";
   var GITHUB_API_LATEST = "https://api.github.com/repos/Lyluna/astil/releases/latest";
   var STORAGE_KEY = "astil_site_lang";
-
-  // /site (no trailing slash) would resolve relative assets/ to /assets/.
-  // Compute the correct base for both local /site and GitHub Pages root/subpath.
-  var isLocalSitePath = location.pathname === '/site' || location.pathname.indexOf('/site/') === 0;
-  var ASSET_BASE = isLocalSitePath ? '/site/assets/' : 'assets/';
-  function assetUrl(file) {
-    return ASSET_BASE + file;
-  }
-  function fullAssetUrl(file) {
-    return new URL(assetUrl(file), location.href).href;
-  }
-
   var I18N = {
     zh: {
-      'nav.viral': '爆款复刻',
-      'nav.workflow': '工作流学习',
-      'nav.trust': '为什么可信',
-      'nav.faq': '常见问题',
-      'nav.download': '下载',
-      'hero.eyebrow': '本地优先的 AI 工作台 · 爆款复刻与工作流上线',
-      'hero.title1': '看见爆款逻辑，',
-      'hero.title2': '一键拍出同款。',
-      'hero.enSub': 'Decode viral structure. Ship your remake.',
-      'hero.lead': '丢进一条抖音、小红书链接或本地 MP4，拆出钩子、五段节奏与爆款公式，换个主题直接产出 1080×1920 竖屏成片。把 X 长文学成工作流一键执行，核心原则锁死在 1500 字内，不撑爆上下文。',
-      'hero.ctaExplore': '看拆解流水线',
-      'hero.realBadge': '真实界面',
-      'hero.tabViral': '爆款复刻',
-      'hero.tabWorkflows': '工作流中心',
-      'hero.tabNebula': '四层星云',
-      'hero.s1': '竖屏成片与工程',
-      'hero.s2': 'L0 字数硬封顶',
-      'hero.s3': '离线语音不出本机',
-      'hero.s4': '纯 API 工具循环',
-      'hero.teleLabel': '实测五段节奏比例',
-      'shot.zoom': '点击放大',
-      'viral.h2': '把爆款拆成公式，再换成你的主题重拍',
-      'viral.sub': '不用凭感觉抄结构。从原片拆出可复用的节奏比例、钩子类型和分镜台词，替换主题后在本机完成配音、字幕与成片封装。',
-      'viral.s1t': '丢链接或 MP4',
-      'viral.s1p': '支持抖音、小红书分享口令或本地 MP4（≤60MB），也支持直接粘贴口播文案。',
-      'viral.s1tag': '登录墙给本机 MP4 兜底',
-      'viral.s2t': '拆五段钩子与比例',
-      'viral.s2p': '离线 ASR 识别人声，拆出钩子类型、语速、镜头节奏与首尾相接的五段比例。',
-      'viral.s2tag': '真实离线 ASR 实测',
-      'viral.s3t': '换题改写分镜台词',
-      'viral.s3p': '输入新主题，沿用原片爆款骨架生成同款分镜；每镜台词和大字都能改。',
-      'viral.s3tag': '改完直接重出片',
-      'viral.s4t': '配音字幕运镜出成片',
-      'viral.s4p': '离线中文配音 + 动效画面一键产出竖屏 MP4，附 SRT 字幕与时间线工程。',
-      'viral.s4tag': '1080×1920 ffprobe 核验',
-      'viral.tabStudio': '复刻工作台',
-      'viral.tabReport': '拆解报告',
-      'viral.tabResult': '成片与工程',
-      'viral.ins1h': '一句话给爆款，一句话换主题',
-      'viral.ins2h': '爆款逻辑报告 · 实测数据',
-      'viral.ins3h': '同款成片 · 交付清单',
-      'viral.realAsr': '真实离线 ASR',
-      'viral.inK1': '输入方式',
-      'viral.inS1': '支持整段分享口令识别',
-      'viral.inK2': '链接解析预算',
-      'viral.inS2': '超时即给替代路径',
-      'viral.ins1note': '遇到抖音/小红书登录墙不绕验证码，直接切换本地 MP4 或口播文案继续拆；可勾选模型精修台词，也可纯规则提取。',
-      'viral.kDur': '原片时长',
-      'viral.sDur': '五段覆盖全片',
-      'viral.kSpeed': '语速',
-      'viral.sSpeed': '字/分 · 有效人声 121 字',
-      'viral.kCut': '镜头节奏',
-      'viral.sCut': '中等节奏 · 口播画面同步',
-      'viral.kHook': '钩子类型',
-      'viral.vHook': '痛点提问',
-      'viral.sHook': '前 3 秒决定划走率',
-      'viral.ratioTitle': '五段节奏比例（首尾相接）',
-      'viral.r1': '■ 钩子',
-      'viral.r2': '■ 痛点',
-      'viral.r3': '■ 干货',
-      'viral.r4': '■ 反转',
-      'viral.r5': '■ 号召',
-      'viral.ins2note': '钩子 12% 直接抛出反常识结论或扎心问题，痛点 41% 把困境讲透，再给干货、反转与行动号召——这套结构可存成爆款模板反复拍。',
-      'viral.ins3note': 'WinRT 离线中文配音（winrt_tts）配大字重点字幕与动效画面，经 ffprobe 严格核验；附 SRT 可直接进剪映二次精剪，或打开内置剪辑工作台修改。',
-      'viral.styleLabel': '5 套视觉风格标签 · 自动跟随原片或指定重拍',
-      'viral.p1': '极简卡片图解',
-      'viral.p2': '大字金句冲击',
-      'viral.p3': '数据对比图表',
-      'viral.p4': '干货步骤拆解',
-      'viral.p5': '自动跟随原片',
-      'wf.h2': '刷到的干货链接，学成明天就能跑的工作流',
-      'wf.lead': '粘贴 X 长文、公众号文章、网页教程或 GitHub README，自动提炼原则、指标、步骤与验收标准，确认后一键派发到核心对话执行。',
-      'wf.f1t': '结构化提炼，不是存一篇笔记',
-      'wf.f1p': '输出原则、北极星指标、执行步骤与验收标准，附原始来源链接可追溯。',
-      'wf.f2t': '内置精选，开箱即用',
-      'wf.f2p': '内置土豆姐「原则 · 目标 · 实证」三件套、Theo 代码库提速十步审计等精选工作流。',
-      'wf.f3t': '绝不自动污染库',
-      'wf.f3p': '先预览提炼结果再确认入库；预览确认后才保存，L1 工作流按需调用不占日常上下文。',
-      'wf.l0Title': 'L0 常驻核心原则预算（防上下文腐化）',
-      'wf.l0Desc': '只有主动设为 L0 的核心原则才常驻注入，且 1500 字硬封顶（超限自动截断）；其余 L1 工作流只在运行那一刻调用，日常对话保持干净轻量。',
-      'wf.cPrin': '8 原则',
-      'wf.cSteps': '10 步骤',
-      'wf.cAcc': '验收标准',
-      'wf.codeP1': '原则一：先验证最小实证',
-      'wf.codeStar': '北极星指标 + 模块基线',
-      'wf.codeS1': '01 定指标',
-      'wf.codeS2': '02 拆最小实测',
-      'wf.codeA1': '原则→指标→最小实测三关',
-      'wf.codeA2': '隐藏历史盲测收敛',
-      'trust.h2': '为什么敢把活交给它',
-      'trust.sub': '工具能干活只是底线，不绑架你的环境、不乱动你的文件、不偷传你的声音和数据，才配得上日常主力。',
-      'trust.c1h': '纯 API 工具循环',
-      'trust.c2h': '审批门看 diff 才落盘',
-      'trust.c3h': '离线语音与本地数据',
-      'trust.goodLbl': '群星簿 Astil',
-      'trust.badLbl': '常见方案',
-      'trust.c1g': '填一个 OpenAI 兼容 API Key，或选本机 Ollama 模型，直接通过原生工具循环读写文件、跑命令干活。',
-      'trust.c1b': '必须额外安装 CLI 客户端、配多套环境变量与依赖，壳套壳层层转接。',
-      'trust.c2g': '所有写文件操作先弹审批卡展示 diff，你点头才执行；高危权限动作只有主人能批。',
-      'trust.c2b': '一句话黑盒执行批量改写，改错了才发现文件已被覆盖，无法逐处把关。',
-      'trust.c3g': '内置 whisper.cpp 与 tiny 模型开箱可用，人声识别不出本机；规则包与记忆全部存在本机。',
-      'trust.c3b': '语音先上传云端识别，记忆和规则散落在远端服务里，断网或停服就抓瞎。',
-      'trust.e1h': '四层记忆星云 · 预算硬封顶',
-      'trust.e1p': 'L1–L4 分层记忆与预算守恒，四臂 RRF 可解释召回；全库星图可视化、点击看原文，一键填入对话。',
-      'trust.e2h': '逆向取证 · 块级哈希证据链',
-      'trust.e2p': 'Ghidra 无头反编译伪代码、安装包/ASAR 检索、破甲包五问解剖；硬实测与模型推断分栏，全部进哈希链。',
-      'trust.e3h': 'Alt+V 离线语音 · 说完直接办',
-      'trust.e3p': '全局 Ctrl K 搜功能、Alt+V 唤起本机离线语音识别；支持只填进输入框听写模式，确认后再发送。',
-      'dl.h2': '把群星簿装回你的电脑',
-      'dl.sub': 'Windows 10 / 11 x64 原生桌面版。内嵌 Python 运行时与离线语音，装完配好模型就能干活。',
-      'dl.versionLbl': '当前版本',
-      'dl.sizeLbl': '安装包大小',
-      'dl.shaPending': '下载后可核对',
-      'dl.copySha': '复制哈希',
-      'dl.releasesBtn': '查看 GitHub Releases',
-      'dl.mirrorLink': '公网备用下载 (GitHub Releases)',
-      'dl.i1h': '运行安装包，中英文双语向导',
-      'dl.i1p': '双击下载好的 .exe 安装包，安装界面支持中英文切换，按提示一路下一步即可。',
-      'dl.i2h': '默认当前用户安装，免 UAC 提权',
-      'dl.i2p': '默认安装到当前用户目录，不弹管理员权限申请；桌面快捷方式开箱即有。',
-      'dl.i3h': '填一个 API Key 或选本地模型即用',
-      'dl.i3p': '首次启动填入 OpenAI 兼容 API Key（或连接本机 Ollama）即可对话干活；离线语音模型内置免下载。',
-      'faq.h2': '常见问题，直说边界',
-      'faq.q1': '抖音 / 小红书链接遇到登录墙怎么办？',
-      'faq.a1': '链接解析设了 ≤45 秒硬预算，撞登录墙不绕验证码、不卡死，界面会直接给出「本地 MP4（≤60MB）」和「粘贴口播文案」两个替代入口，效果一样能拆五段比例和出同款。',
-      'faq.q2': '语音识别真的离线吗？会不会上传录音？',
-      'faq.a2': '真的离线。内置 whisper.cpp 引擎和 tiny 模型开箱可用，人声识别全程在你电脑上完成，音频不上传云端；需要更高精度时可在设置里自行切换 Base / Small 模型。',
-      'faq.q3': '我的记忆、规则包和 API Key 存在哪里？',
-      'faq.a3': '记忆库、规则包、爆款模板与配置都存在你的本机目录中（本地主权空间）。只有模型推理请求会发往你自己配置的 API 地址（或本机 Ollama 回环地址）。',
-      'faq.q4': '安装需要管理员权限（UAC）吗？',
-      'faq.a4': '不需要。Windows 安装包默认按「当前用户」安装到用户目录，全程免 UAC 管理员提权，公司受限账号也能装。',
-      'faq.q5': '英文界面怎么切换？',
-      'faq.a5': '点击本页右上角「中文 / EN」胶囊按钮即可一键切换官网中英文并记忆选择；安装包提供中英文双语安装界面，客户端界面支持英文使用。',
-      'faq.q6': '必须另外安装 Claude Code 之类的 CLI 才能用吗？',
-      'faq.a6': '完全不用。群星簿内置纯 API 工具循环，只要一个 OpenAI 兼容 API Key 或本机 Ollama 就能直接读写文件干活；写操作有审批门和 diff 预览，高权限操作仅限主人批准。',
-      'footer.note': '本地优先 · 证据可溯 · 每一颗星都在替你干活',
-      'footer.top': '回到顶部',
-      'hero.shotAlt.viral': '群星簿爆款拆解五段比例报告实拍',
-      'hero.shotAlt.workflows': '群星簿工作流学习中心实拍',
-      'hero.shotAlt.nebula': '群星簿四层记忆星云实拍'
+      'nav.scenes': '能帮你做什么', 'nav.devices': '手机与手表', 'nav.privacy': '数据在哪', 'nav.download': '下载',
+      'hero.t1': '说一句，', 'hero.t2': '剩下的交给', 'hero.dl': '下载 Windows 版', 'hero.try': '看看它能做什么 ↓',
+      'hero.sub': '剪视频、生成视频、做同款、把想法做成工具。复杂的方法它在后台自动配好，你只管看结果。',
+      'hero.note': '免费使用 · 本地运行 · 你的记忆存在你自己的电脑上',
+      's1.h2': '工具替你跑流程，你只说要什么。', 's1.sub': '剪辑、生成视频、写代码、查记忆——不用先背一堆专业名词，直接说要办成什么。',
+      'c1.h3': '链接丢进来，同款做出来', 'c1.p': '抖音视频和图文笔记都能拆。自动抓结构、分流画面、写脚本配音出片，还能按你的批注只改不满意的那几镜。',
+      'c2.h3': '素材交进去，成片剪出来', 'c2.p': '自动剪掉气口停顿和口头禅、识别字幕、配音配乐导出 MP4，还能生成剪映草稿让你继续精修。',
+      'c3.h3': '人不在电脑前，也能接管屏幕', 'c3.p': '出门在外也能像 UU 远程一样实时看到电脑画面、点按操作，或者画个红圈让主星替你处理。',
+      'dev.h2': '像 UU 远程一样，看见就能接管。', 'dev.sub': '实时看电脑屏幕、点按、打字、画红圈让主星代操。同一账号自动认出设备，不用你填地址和令牌。',
+      'dev.s1': '电脑装上 Astill，设备自动出现在列表里', 'dev.s2': '手机扫一下屏幕上的码或点一下直达链接', 'dev.s3': '实时画面直接投到手机，点哪控哪随时停止',
+      'pv.h2': '你的记忆，只属于你。', 'pv.sub': '文件、规则、记忆账本都存在你自己的电脑里。多设备同步保留历史版本，误覆盖也能找回。',
+      'faq.h2': '常见问题',
+      'faq1.q': '手机和电脑怎么连？要在手机上看电脑屏幕吗？', 'faq1.a': '登录同一账号设备会自动识别，扫一下电脑屏幕上的码就完成连接。打开实时看屏页即可看到电脑画面，点一下就是点击，也能打字或画红圈交给主星代操。',
+      'faq2.q': '不会剪辑、不会写代码能用吗？', 'faq2.a': '能。工作流藏在后台自动匹配：你只要说「帮我把这段视频剪掉气口加上字幕」或「给我做一个关于××的短视频」，它自动选好方法并出结果。',
+      'faq3.q': '我的文件和记忆会被上传到云端吗？', 'faq3.a': '记忆账本、规则文件默认保存在你自己的电脑上。只有调用云端大模型推理时按你选择的模型服务发送必要内容，离线语音识别在本机完成。',
+      'faq4.q': '剪辑和生成视频支持哪些方式？', 'faq4.a': '支持本地视频自动去停顿加字幕导出 MP4、导出剪映草稿继续精修、代码动效短片、链接爆款同款拆解重做，以及接入 ComfyUI 后的漫剧分镜生产。',
+      'faq5.q': '安装和卸载麻烦吗？', 'faq5.a': 'Windows 安装向导支持简体中文与英文，默认装到当前用户目录无需管理员权限。覆盖安装自动保留你的配置与记忆。',
+      'faq6.q': '怎么确认下载的安装包没有被篡改？',
+      'dl.h2': '现在就把 Astill 装回电脑。', 'dl.sub': 'Windows 10 / 11 · 中英文安装向导 · 本地优先运行',
+      'dl.releases': 'Releases 页面', 'dl.mirror': '公网备用下载', 'dl.ver': '当前版本', 'dl.size': '大小', 'dl.copySha': '复制哈希'
     },
     en: {
-      'nav.viral': 'Viral Remake',
-      'nav.workflow': 'Workflows',
-      'nav.trust': 'Why Astil',
-      'nav.faq': 'FAQ',
-      'nav.download': 'Download',
-      'hero.eyebrow': 'Local-first AI workbench · Viral remake & workflows live',
-      'hero.title1': 'Decode viral logic.',
-      'hero.title2': 'Ship your remake.',
-      'hero.enSub': '看见爆款逻辑 · 一键拍出同款 · 数据留在本机',
-      'hero.lead': 'Drop a Douyin or Xiaohongshu link, or a local MP4. Extract the hook, five-beat pacing and viral formula, swap in your topic, and render a 1080×1920 vertical video locally. Turn X threads into executable workflows with a hard 1,500-character L0 budget.',
-      'hero.ctaExplore': 'See the pipeline',
-      'hero.realBadge': 'Live UI',
-      'hero.tabViral': 'Viral Studio',
-      'hero.tabWorkflows': 'Workflow Hub',
-      'hero.tabNebula': 'Memory Nebula',
-      'hero.s1': 'MP4 + SRT + timeline',
-      'hero.s2': 'Hard L0 budget',
-      'hero.s3': 'On-device ASR',
-      'hero.s4': 'Pure API loop',
-      'hero.teleLabel': 'Measured 5-beat pacing',
-      'shot.zoom': 'Enlarge',
-      'viral.h2': 'Reverse-engineer the formula. Remake it with your topic.',
-      'viral.sub': 'Stop guessing structure. Extract pacing ratios, hook type and storyboard scripts from a reference video, then narrate, subtitle and render locally.',
-      'viral.s1t': 'Drop link or MP4',
-      'viral.s1p': 'Paste a Douyin/Xiaohongshu share text, local MP4 (up to 60MB), or plain voiceover script.',
-      'viral.s1tag': 'Local MP4 fallback on login walls',
-      'viral.s2t': 'Split hook & 5-beat ratio',
-      'viral.s2p': 'Offline ASR transcribes speech, detecting hook type, speech rate, shot rhythm and 5 connected segments.',
-      'viral.s2tag': 'Measured by real offline ASR',
-      'viral.s3t': 'Rewrite storyboard & lines',
-      'viral.s3p': 'Keep the winning skeleton with a new topic. Edit every shot line and headline before rendering.',
-      'viral.s3tag': 'Re-render without re-downloading',
-      'viral.s4t': 'Voiceover, SRT & MP4',
-      'viral.s4p': 'Offline Chinese voiceover plus motion graphics in one click, delivered with SRT and timeline project.',
-      'viral.s4tag': '1080×1920 verified by ffprobe',
-      'viral.tabStudio': 'Remake Studio',
-      'viral.tabReport': 'Logic Report',
-      'viral.tabResult': 'Final Cut',
-      'viral.ins1h': 'Paste one link. Pick one new topic.',
-      'viral.ins2h': 'Viral Logic Report · Measured',
-      'viral.ins3h': 'Final Deliverables · Verified',
-      'viral.realAsr': 'Offline ASR',
-      'viral.inK1': 'Inputs',
-      'viral.inS1': 'Recognizes share captions',
-      'viral.inK2': 'Link parse budget',
-      'viral.inS2': 'Fast fallback on timeout',
-      'viral.ins1note': 'When a platform login wall blocks link parsing, Astil never bypasses CAPTCHAs — it offers local MP4 or script input right away. Optional LLM line polish or pure local rules.',
-      'viral.kDur': 'Source length',
-      'viral.sDur': 'Covered end-to-end',
-      'viral.kSpeed': 'Speech rate',
-      'viral.sSpeed': 'chars/min · 121 spoken chars',
-      'viral.kCut': 'Shot rhythm',
-      'viral.sCut': 'Medium pace, synced voice',
-      'viral.kHook': 'Hook type',
-      'viral.vHook': 'Pain-point Q',
-      'viral.sHook': 'First 3s decide retention',
-      'viral.ratioTitle': '5-beat ratio (contiguous)',
-      'viral.r1': '■ Hook',
-      'viral.r2': '■ Pain',
-      'viral.r3': '■ Value',
-      'viral.r4': '■ Twist',
-      'viral.r5': '■ CTA',
-      'viral.ins2note': '12% hook drops a counter-intuitive claim, 41% pain makes the problem vivid, followed by value, twist and CTA. Save the formula as a reusable template.',
-      'viral.ins3note': 'Offline Chinese TTS (winrt_tts) with bold keyword captions and motion graphics, verified via ffprobe. Ships with SRT for Jianying/CapCut or edit in the built-in timeline workbench.',
-      'viral.styleLabel': '5 visual style presets · Follow source or pick your look',
-      'viral.p1': 'Minimal Cards',
-      'viral.p2': 'Bold Typography',
-      'viral.p3': 'Data Compare',
-      'viral.p4': 'Step Breakdown',
-      'viral.p5': 'Auto Follow Source',
-      'wf.h2': 'Turn a link you read into a workflow you run tomorrow',
-      'wf.lead': 'Paste an X thread, article, web tutorial or GitHub README. Astil distills principles, metrics, steps and acceptance criteria, then dispatches the workflow into a chat run.',
-      'wf.f1t': 'Executable structure, not a bookmark',
-      'wf.f1p': 'Outputs principles, north-star metrics, execution steps and acceptance checks, with traceable source links.',
-      'wf.f2t': 'Curated workflows out of the box',
-      'wf.f2p': 'Includes the Tastycicle Principles · Goals · Evidence trio, Theo code-base speed audit and more.',
-      'wf.f3t': 'Never pollutes your library silently',
-      'wf.f3p': 'Preview and confirm before saving. L1 workflows run on demand without occupying everyday context.',
-      'wf.l0Title': 'L0 resident principles budget (anti context rot)',
-      'wf.l0Desc': 'Only principles you explicitly pin to L0 stay resident, capped hard at 1,500 characters. Everything else runs on demand at L1.',
-      'wf.cPrin': '8 principles',
-      'wf.cSteps': '10 steps',
-      'wf.cAcc': 'Acceptance',
-      'wf.codeP1': 'Validate smallest proof first',
-      'wf.codeStar': 'North-star metric + baseline',
-      'wf.codeS1': '01 Set metric',
-      'wf.codeS2': '02 Run min test',
-      'wf.codeA1': 'Principle -> metric -> min test',
-      'wf.codeA2': 'Held-out blind eval passes',
-      'trust.h2': 'Why you can trust it with real work',
-      'trust.sub': 'Doing the job is table stakes. It also has to respect your environment, your files and your voice.',
-      'trust.c1h': 'Pure API tool loop',
-      'trust.c2h': 'Approval gate with diff',
-      'trust.c3h': 'Offline ASR & local data',
-      'trust.goodLbl': 'Astil',
-      'trust.badLbl': 'Typical tools',
-      'trust.c1g': 'One OpenAI-compatible API key (or local Ollama) powers native file and shell tools directly.',
-      'trust.c1b': 'Requires separate CLI installs, environment tweaks and nested wrapper processes.',
-      'trust.c2g': 'Every file write opens an approval card with a diff first. High-privilege actions are owner-only.',
-      'trust.c2b': 'Black-box batch rewrites overwrite files silently before you notice.',
-      'trust.c3g': 'Built-in whisper.cpp + tiny model works out of the box. Voice never leaves your PC; rules and memory stay local.',
-      'trust.c3b': 'Voice goes to cloud ASR and memory lives on remote servers that can vanish or go offline.',
-      'trust.e1h': '4-layer Memory Nebula · Hard budgets',
-      'trust.e1p': 'L1–L4 layered memory with budget conservation and 4-arm RRF explainable recall. Explore the graph and insert memories into chat.',
-      'trust.e2h': 'Forensics · Block-hash evidence chain',
-      'trust.e2p': 'Headless Ghidra decompilation, ASAR/installer search and binary five-question audits — hard evidence separated from inference, all hash-chained.',
-      'trust.e3h': 'Alt+V Offline Voice · Speak to do',
-      'trust.e3p': 'Global Ctrl K command palette and Alt+V local offline dictation. Use dictation-only mode to review text before sending.',
-      'dl.h2': 'Install Astil on your PC',
-      'dl.sub': 'Native Windows 10 / 11 x64 desktop app. Bundled Python runtime and offline voice — ready once you add a model.',
-      'dl.versionLbl': 'Version',
-      'dl.sizeLbl': 'Package size',
-      'dl.shaPending': 'Verify after download',
-      'dl.copySha': 'Copy hash',
-      'dl.releasesBtn': 'View GitHub Releases',
-      'dl.mirrorLink': 'Public mirror (GitHub Releases)',
-      'dl.i1h': 'Run the bilingual installer',
-      'dl.i1p': 'Double-click the downloaded .exe. The setup wizard offers both Chinese and English UI.',
-      'dl.i2h': 'Per-user install, zero UAC prompts',
-      'dl.i2p': 'Installs into your user profile by default — no administrator prompt required, desktop shortcut included.',
-      'dl.i3h': 'Add an API key or local model & go',
-      'dl.i3p': 'Enter an OpenAI-compatible API key (or point to local Ollama) on first launch. Offline speech model is bundled.',
-      'faq.h2': 'FAQ — straight answers',
-      'faq.q1': 'What if a Douyin / Xiaohongshu link hits a login wall?',
-      'faq.a1': 'Link parsing has a hard 45s budget and never tries to bypass CAPTCHAs. On a login wall, the UI immediately offers local MP4 upload (up to 60MB) or pasted script input to run the same analysis and remake.',
-      'faq.q2': 'Is voice transcription truly offline?',
-      'faq.a2': 'Yes. whisper.cpp and the tiny model are bundled and run entirely on your PC — audio is never uploaded. You can optionally switch to Base or Small models in settings for higher accuracy.',
-      'faq.q3': 'Where are my memories, rule packs and API keys stored?',
-      'faq.a3': 'Memory, rule packs, viral templates and settings all live in local directories on your PC. Model inference requests only go to the API endpoint you configure (or local Ollama).',
-      'faq.q4': 'Does installation require administrator rights (UAC)?',
-      'faq.a4': 'No. The Windows installer defaults to per-user installation inside your user profile, avoiding UAC prompts entirely.',
-      'faq.q5': 'How do I switch to English?',
-      'faq.a5': 'Click the 中文 / EN pill in the top-right corner to switch this site and remember your choice. The installer is bilingual (Chinese & English) and the desktop UI supports English.',
-      'faq.q6': 'Do I need to install Claude Code or another CLI first?',
-      'faq.a6': 'Not at all. Astil has a built-in pure API tool loop: one OpenAI-compatible API key or local Ollama is enough to read and write files with approval-gated diffs.',
-      'footer.note': 'Local-first · Evidence-traceable · Every star works for you',
-      'footer.top': 'Back to top',
-      'hero.shotAlt.viral': 'Astil Viral Studio screenshot',
-      'hero.shotAlt.workflows': 'Astil Workflow Hub screenshot',
-      'hero.shotAlt.nebula': 'Astil four-layer Memory Nebula screenshot'
+      'nav.scenes': 'What it does', 'nav.devices': 'Devices', 'nav.privacy': 'Privacy', 'nav.download': 'Download',
+      'hero.t1': 'Say one thing.', 'hero.t2': 'Leave the rest to', 'hero.dl': 'Download for Windows', 'hero.try': 'Explore features',
+      'hero.sub': 'Edit clips, generate videos, remake viral posts or turn an idea into a tool. Methods run quietly in the background.',
+      'hero.note': 'Free to use · Runs locally · Memories stay on your own computer',
+      's1.h2': 'Tools run the workflow. You ask for results.', 's1.sub': 'Editing, video generation, coding or memory search — no jargon required.',
+      'c1.h3': 'Drop a link, get a remake', 'c1.p': 'Douyin videos and photo posts. Extracts the hook rhythm, writes scripts and renders ready videos.',
+      'c2.h3': 'Drop raw clips, get clean cuts', 'c2.p': 'Auto-removes pauses and fillers, adds subtitles and exports MP4 or Jianying drafts.',
+      'c3.h3': 'Control your PC from anywhere', 'c3.p': 'UU-remote style live screen view, clicks and typing, or circle an area and ask the agent to handle it.',
+      'dev.h2': 'Control it like UU Remote.', 'dev.sub': 'Live screen, touch, keyboard and remote red-circle instructions without typing IPs or tokens.',
+      'dev.s1': 'Install Astill on your PC — devices appear automatically', 'dev.s2': 'Scan once with your phone or open a direct link', 'dev.s3': 'Live screen on your phone — tap to control, stop anytime',
+      'pv.h2': 'Your memories belong to you.', 'pv.sub': 'Files, rules and ledgers stay on your own machine. Multi-device sync keeps recoverable versions.',
+      'faq.h2': 'FAQ',
+      'faq1.q': 'How do phone and PC connect?', 'faq1.a': 'Devices on the same account are recognized automatically. Scan once and open live screen view to watch and click remotely.',
+      'faq2.q': 'Can I use it without coding or editing skills?', 'faq2.a': 'Yes. Workflows match automatically in the background. Just describe the outcome you want.',
+      'faq3.q': 'Are my files and memories uploaded?', 'faq3.a': 'Ledgers and rules stay on your PC. Local voice recognition runs on-device.',
+      'faq4.q': 'What editing and video generation methods are supported?', 'faq4.a': 'Auto silence-cut MP4 export, Jianying drafts, code-motion videos, viral remakes, and ComfyUI comic pipelines.',
+      'faq5.q': 'Is installation complicated?', 'faq5.a': 'Bilingual Windows installer, installs per-user without UAC by default. Upgrades keep your settings.',
+      'faq6.q': 'How do I verify the installer?',
+      'dl.h2': 'Bring Astill back to your PC.', 'dl.sub': 'Windows 10 / 11 · Bilingual installer · Local-first',
+      'dl.releases': 'Releases', 'dl.mirror': 'Mirror download', 'dl.ver': 'Version', 'dl.size': 'Size', 'dl.copySha': 'Copy hash'
     }
   };
 
-  var lang = 'zh';
-  try {
-    var savedLang = localStorage.getItem(STORAGE_KEY);
-    if (savedLang === 'en' || savedLang === 'zh') lang = savedLang;
-  } catch (e) { /* storage may be disabled on file:// */ }
-
-  function t(key) {
-    return (I18N[lang] && I18N[lang][key]) ? I18N[lang][key] : (I18N.zh[key] || key);
-  }
-
-  // ---------------- Hero showcase & Viral switchers ----------------
-  var HERO_SHOTS = {
-    viral: { file: 'viral_report.jpg', title: { zh: 'Astil · 爆款拆解与五段逻辑报告', en: 'Astil · Viral Logic Report' }, tele: '12 · 41 · 22 · 12 · 13', altKey: 'hero.shotAlt.viral' },
-    workflows: { file: 'workflows.jpg', title: { zh: 'Astil · 工作流学习与应用', en: 'Astil · Workflow Hub' }, tele: 'L0 23/1500', altKey: 'hero.shotAlt.workflows' },
-    nebula: { file: 'nebula.jpg', title: { zh: 'Astil · 四层记忆星云', en: 'Astil · Memory Nebula' }, tele: 'L1–L4 · RRF', altKey: 'hero.shotAlt.nebula' }
-  };
-  var currentHeroShot = 'viral';
-  var heroShotImg = document.getElementById('heroShotImg');
-  var heroShotBtn = document.getElementById('heroShotBtn');
-  var heroWindowTitle = document.getElementById('heroWindowTitle');
-  var heroTeleVal = document.getElementById('heroTeleVal');
-
-  function applyHeroShot(key) {
-    var item = HERO_SHOTS[key];
-    if (!item) return;
-    currentHeroShot = key;
-    heroShotImg.src = assetUrl(item.file);
-    heroShotImg.alt = t(item.altKey);
-    heroShotBtn.setAttribute('data-full', assetUrl(item.file));
-    heroShotBtn.setAttribute('data-cap', item.title[lang]);
-    heroWindowTitle.textContent = item.title[lang];
-    heroTeleVal.textContent = item.tele;
-    var tabs = document.querySelectorAll('.hero-tab');
-    for (var i = 0; i < tabs.length; i++) {
-      var active = tabs[i].getAttribute('data-hero-shot') === key;
-      tabs[i].classList.toggle('active', active);
-      tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
-    }
-  }
-
-  var heroTabs = document.querySelectorAll('.hero-tab');
-  for (var h = 0; h < heroTabs.length; h++) {
-    heroTabs[h].addEventListener('click', function () {
-      applyHeroShot(this.getAttribute('data-hero-shot'));
-    });
-  }
-
-  var VIRAL_SHOTS = {
-    studio: { file: 'viral.jpg', panel: 'inspectorStudio', title: { zh: 'Astil · 爆款拆解工作台', en: 'Astil · Viral Remake Studio' }, alt: { zh: '爆款复刻工作台实拍', en: 'Viral remake workbench screenshot' } },
-    report: { file: 'viral_report.jpg', panel: 'inspectorReport', title: { zh: 'Astil · 爆款逻辑报告与五段比例', en: 'Astil · Viral Logic Report & 5-beat ratio' }, alt: { zh: '爆款逻辑报告五段比例与节奏拆解实拍', en: 'Viral logic report with five-beat ratio screenshot' } },
-    result: { file: 'result.jpg', panel: 'inspectorResult', title: { zh: 'Astil · 同款成片与交付参数', en: 'Astil · Final MP4 & Deliverables' }, alt: { zh: '同款成片 MP4 播放器与交付清单实拍', en: 'Rendered MP4 player and deliverables screenshot' } }
-  };
-  var currentViralShot = 'report';
-  var viralMainImg = document.getElementById('viralMainImg');
-  var viralShotBtn = document.getElementById('viralShotBtn');
-  var viralWindowTitle = document.getElementById('viralWindowTitle');
-
-  function applyViralShot(key) {
-    var item = VIRAL_SHOTS[key];
-    if (!item) return;
-    currentViralShot = key;
-    viralMainImg.src = assetUrl(item.file);
-    viralMainImg.alt = item.alt[lang];
-    viralShotBtn.setAttribute('data-full', assetUrl(item.file));
-    viralShotBtn.setAttribute('data-cap', item.title[lang]);
-    viralWindowTitle.textContent = item.title[lang];
-    var panels = ['inspectorStudio', 'inspectorReport', 'inspectorResult'];
-    for (var p = 0; p < panels.length; p++) {
-      document.getElementById(panels[p]).hidden = (panels[p] !== item.panel);
-    }
-    var vTabs = document.querySelectorAll('.viral-tab');
-    for (var j = 0; j < vTabs.length; j++) {
-      var active = vTabs[j].getAttribute('data-viral-shot') === key;
-      vTabs[j].classList.toggle('active', active);
-      vTabs[j].setAttribute('aria-selected', active ? 'true' : 'false');
-    }
-  }
-
-  var viralTabBtns = document.querySelectorAll('.viral-tab');
-  for (var v = 0; v < viralTabBtns.length; v++) {
-    viralTabBtns[v].addEventListener('click', function () {
-      applyViralShot(this.getAttribute('data-viral-shot'));
-    });
-  }
-
-  // Normalize all static image srcs and data-full attributes for /site routing.
-  (function normalizeAssetPaths() {
-    var imgs = document.querySelectorAll('img');
-    for (var i = 0; i < imgs.length; i++) {
-      var raw = imgs[i].getAttribute('src') || '';
-      if (raw.indexOf('assets/') === 0) {
-        imgs[i].setAttribute('src', assetUrl(raw.substring('assets/'.length)));
-      }
-    }
-    var triggers = document.querySelectorAll('[data-full]');
-    for (var k = 0; k < triggers.length; k++) {
-      var df = triggers[k].getAttribute('data-full') || '';
-      if (df.indexOf('assets/') === 0) {
-        triggers[k].setAttribute('data-full', assetUrl(df.substring('assets/'.length)));
-      }
-    }
-  })();
-
-  applyHeroShot(currentHeroShot);
-  applyViralShot(currentViralShot);
-
-  // ---------------- Lightbox ----------------
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = document.getElementById('lightboxImg');
-  var lightboxCaption = document.getElementById('lightboxCaption');
-  var lightboxClose = document.getElementById('lightboxClose');
-  var lastFocused = null;
-
-  function openLightbox(src, caption) {
-    lastFocused = document.activeElement;
-    lightboxImg.src = src;
-    lightboxImg.alt = caption || t('shot.zoom');
-    lightboxCaption.textContent = caption || '';
-    lightbox.hidden = false;
-    document.body.classList.add('no-scroll');
-    lightboxClose.focus();
-  }
-  function closeLightbox() {
-    lightbox.hidden = true;
-    document.body.classList.remove('no-scroll');
-    lightboxImg.src = assetUrl('viral.jpg');
-    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-  }
-  var allTriggers = document.querySelectorAll('.shot-trigger');
-  for (var s = 0; s < allTriggers.length; s++) {
-    allTriggers[s].addEventListener('click', function () {
-      var full = this.getAttribute('data-full') || '';
-      var url = full.indexOf('http') === 0 ? full : fullAssetUrl(full.replace(/^.*assets\//, ''));
-      var cap = this.getAttribute('data-cap');
-      if (!cap) {
-        var im = this.querySelector('img');
-        cap = im ? im.alt : '';
-      }
-      openLightbox(url, cap);
-    });
-  }
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function (ev) {
-    if (ev.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && !lightbox.hidden) closeLightbox();
-  });
-
-  // ---------------- Toast & Copy SHA-256 ----------------
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
-  }
-
-  var fullSha256 = '';
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    ta.style.top = '0';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    var ok = false;
-    try {
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      ok = document.execCommand('copy');
-    } catch (e) {
-      ok = false;
-    }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  var copyShaBtn = document.getElementById('copyShaBtn');
-  copyShaBtn.addEventListener('click', function () {
-    if (!fullSha256) return;
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(fullSha256).then(function () {
-        showToast(lang === 'zh' ? '已复制完整 SHA-256' : 'Full SHA-256 copied');
-      }).catch(function () {
-        var ok = fallbackCopy(fullSha256);
-        showToast(ok ? (lang === 'zh' ? '已复制' : 'Copied') : (lang === 'zh' ? '复制失败，请手动复制' : 'Copy failed'));
-      });
-    } else {
-      var ok2 = fallbackCopy(fullSha256);
-      showToast(ok2 ? (lang === 'zh' ? '已复制' : 'Copied') : (lang === 'zh' ? '复制失败，请手动复制' : 'Copy failed'));
-    }
-  });
-
-  // ---------------- Download link contract ----------------
+  var dlState = { mode: '', sha: '', labelZh: '下载 Windows 安装包', labelEn: 'Download Windows Installer' };
+  var htmlEl = document.documentElement;
   var mainDownloadBtn = document.getElementById('mainDownloadBtn');
-  var heroDownloadBtn = document.getElementById('heroDownloadBtn');
   var mainDownloadLabel = document.getElementById('mainDownloadLabel');
-  var heroDownloadLabel = document.getElementById('heroDownloadLabel');
+  var heroDownloadBtn = document.getElementById('heroDownloadBtn');
+  var releasesBtn = document.getElementById('releasesBtn');
   var mirrorLink = document.getElementById('mirrorLink');
-  var dlMeta = document.getElementById('dlMeta');
   var dlVersion = document.getElementById('dlVersion');
   var dlSize = document.getElementById('dlSize');
   var dlShaShort = document.getElementById('dlShaShort');
-  var releasesBtn = document.getElementById('releasesBtn');
+  var copyShaBtn = document.getElementById('copyShaBtn');
+  var dlMeta = document.getElementById('dlMeta');
+  var toast = document.getElementById('toast');
+  var langToggle = document.getElementById('langToggle');
+  var tryOnlineBtn = document.getElementById('tryOnlineBtn');
 
-  var dlState = {
-    mode: 'checking',
-    labelZh: '下载 Windows 安装包',
-    labelEn: 'Download for Windows',
-    heroLabelZh: '下载 Windows 安装包',
-    heroLabelEn: 'Download for Windows',
-    metaZh: '',
-    metaEn: ''
-  };
-
-  function formatMb(bytes) {
-    var n = Number(bytes);
-    if (!isFinite(n) || n <= 0) return '';
-    return (Math.round((n / 1048576) * 10) / 10) + ' MB';
-  }
-
+  function currentLang() { return htmlEl.getAttribute('lang') === 'en' ? 'en' : 'zh'; }
+  function formatMb(bytes) { return Math.round((Number(bytes) || 0) / 1048576 * 10) / 10 + ' MB'; }
   function refreshDownloadLabels() {
-    mainDownloadLabel.textContent = lang === 'zh' ? dlState.labelZh : dlState.labelEn;
-    heroDownloadLabel.textContent = lang === 'zh' ? dlState.heroLabelZh : dlState.heroLabelEn;
-    dlMeta.textContent = lang === 'zh' ? dlState.metaZh : dlState.metaEn;
-    if (!fullSha256) {
-      dlShaShort.textContent = t('dl.shaPending');
-    }
-    if (!copyShaBtn.disabled) {
-      copyShaBtn.textContent = t('dl.copySha');
-    }
+    var L = I18N[currentLang()];
+    mainDownloadLabel.textContent = currentLang() === 'en' ? dlState.labelEn : dlState.labelZh;
+    langToggle.textContent = currentLang() === 'en' ? '中' : 'EN';
+    copyShaBtn.textContent = L['dl.copySha'];
   }
-
-  function markDownloadReady() {
-    document.documentElement.setAttribute('data-dl-mode', dlState.mode);
-    document.dispatchEvent(new CustomEvent('astil:download-ready', { detail: { mode: dlState.mode } }));
+  function applyLang(lg) {
+    if (!I18N[lg]) lg = 'zh';
+    htmlEl.setAttribute('lang', lg === 'en' ? 'en' : 'zh-CN');
+    var L = I18N[lg];
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      if (L[k]) nodes[i].textContent = L[k];
+    }
+    try { localStorage.setItem(STORAGE_KEY, lg); } catch (e) {}
+    refreshDownloadLabels();
   }
+  var initLang = 'zh';
+  try { var saved = localStorage.getItem(STORAGE_KEY); if (saved === 'en' || saved === 'zh') initLang = saved; } catch (e) {}
+  applyLang(initLang);
+  langToggle.addEventListener('click', function () { applyLang(currentLang() === 'en' ? 'zh' : 'en'); });
 
-  function setSha(value) {
-    if (value && typeof value === 'string' && value.length >= 16) {
-      fullSha256 = value.toLowerCase();
-      dlShaShort.textContent = fullSha256.substring(0, 16) + '…';
-      copyShaBtn.disabled = false;
-      copyShaBtn.textContent = t('dl.copySha');
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(function () { toast.classList.remove('show'); }, 2000);
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  copyShaBtn.addEventListener('click', function () {
+    var sha = dlState.sha || '';
+    if (!sha) return;
+    var done = function () { showToast(currentLang() === 'en' ? 'Copied SHA-256' : '已复制 SHA-256 到剪贴板'); };
+    if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(sha).then(done, function () { fallbackCopy(sha, done); });
     } else {
-      fullSha256 = '';
-      copyShaBtn.disabled = true;
+      fallbackCopy(sha, done);
     }
-  }
+  });
 
   function fetchJsonTimeout(url, timeoutMs) {
     return new Promise(function (resolve, reject) {
       var controller = new AbortController();
-      var timer = setTimeout(function () {
-        controller.abort();
-      }, timeoutMs);
+      var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
       fetch(url, { cache: 'no-store', signal: controller.signal }).then(function (res) {
         clearTimeout(timer);
-        if (!res.ok) {
-          resolve({ ok: false, status: res.status });
-          return;
-        }
-        return res.json().then(function (data) { resolve({ ok: true, data: data }); }).catch(function (err) { reject(err); });
-      }).catch(function (err) {
-        clearTimeout(timer);
-        reject(err);
-      });
+        if (!res.ok) { resolve({ ok: false, status: res.status }); return; }
+        return res.json().then(function (data) { resolve({ ok: true, data: data }); }).catch(reject);
+      }).catch(function (err) { clearTimeout(timer); reject(err); });
     });
   }
 
   function applyGithubMode() {
     dlState.mode = 'github';
+    htmlEl.setAttribute('data-dl-mode', 'github');
     mirrorLink.hidden = true;
-    var finishGithub = function (labelZh, labelEn, href, metaZh, metaEn, verText, sizeText) {
+    function finish(labelZh, labelEn, href, metaText, verText, sizeText) {
       mainDownloadBtn.setAttribute('href', href);
       heroDownloadBtn.setAttribute('href', href);
       releasesBtn.setAttribute('href', RELEASES_PAGE);
-      dlState.labelZh = labelZh;
-      dlState.labelEn = labelEn;
-      dlState.heroLabelZh = labelZh;
-      dlState.heroLabelEn = labelEn;
-      dlState.metaZh = metaZh;
-      dlState.metaEn = metaEn;
+      dlState.labelZh = labelZh; dlState.labelEn = labelEn;
       if (verText) dlVersion.textContent = verText;
       if (sizeText) dlSize.textContent = sizeText;
+      dlMeta.textContent = metaText;
       refreshDownloadLabels();
-      markDownloadReady();
-    };
-
+    }
     fetchJsonTimeout(GITHUB_API_LATEST, 5000).then(function (res) {
       if (res.ok && res.data && res.data.tag_name) {
-        var tag = String(res.data.tag_name);
-        var assets = Array.isArray(res.data.assets) ? res.data.assets : [];
-        var exeAsset = null;
+        var tag = String(res.data.tag_name), assets = Array.isArray(res.data.assets) ? res.data.assets : [], exeAsset = null;
         for (var i = 0; i < assets.length; i++) {
           var nm = String(assets[i].name || '');
           if (nm === 'Astil_Windows_x64-setup.exe') { exeAsset = assets[i]; break; }
           if (!exeAsset && /\.exe$/i.test(nm)) exeAsset = assets[i];
         }
         if (exeAsset && exeAsset.browser_download_url) {
-          var sz = formatMb(exeAsset.size);
-          finishGithub(
-            '下载 Windows 安装包 (' + tag + ')',
-            'Download Windows (' + tag + ')',
-            String(exeAsset.browser_download_url),
-            'GitHub Pages 模式 · 已从 GitHub Releases 获取最新版本',
-            'GitHub Pages mode · Latest release fetched from GitHub Releases',
-            tag,
-            sz || null
-          );
+          finish('下载 Windows 安装包 (' + tag + ')', 'Download Windows (' + tag + ')', String(exeAsset.browser_download_url), 'GitHub Releases 最新正式版', tag, formatMb(exeAsset.size));
         } else {
-          finishGithub(
-            '前往 Releases 获取安装包',
-            'Get installer on Releases',
-            RELEASES_PAGE,
-            '检测到 Release ' + tag + '，请前往 Releases 页确认安装包资产（' + tag + '）',
-            'Release ' + tag + ' found — get the Windows installer on the Releases page.',
-            tag,
-            null
-          );
+          finish('前往 Releases 获取安装包', 'Get installer on Releases', RELEASES_PAGE, '前往 GitHub Releases 下载安装包', tag, null);
         }
       } else {
-        finishGithub(
-          '前往 Releases 获取安装包',
-          'Get installer on Releases',
-          RELEASES_PAGE,
-          '当前为公网静态页：前往 GitHub Releases 获取最新 Windows 安装包（不指向本机失效链接）。',
-          'Public static mode: get the latest Windows installer from GitHub Releases (never a dead local URL).',
-          dlVersion.textContent,
-          null
-        );
+        finish('前往 Releases 获取安装包', 'Get installer on Releases', RELEASES_PAGE, '前往 GitHub Releases 获取最新 Windows 安装包。', dlVersion.textContent, null);
       }
     }).catch(function () {
-      finishGithub(
-        '前往 Releases 获取安装包',
-        'Get installer on Releases',
-        RELEASES_PAGE,
-        '当前为公网静态页：前往 GitHub Releases 获取最新 Windows 安装包（不指向本机失效链接）。',
-        'Public static mode: get the latest Windows installer from GitHub Releases (never a dead local URL).',
-        dlVersion.textContent,
-        null
-      );
+      finish('前往 Releases 获取安装包', 'Get installer on Releases', RELEASES_PAGE, '前往 GitHub Releases 获取最新 Windows 安装包。', dlVersion.textContent, null);
     });
   }
 
   function initDownload() {
-    // Safe default before detection completes: Releases page, never a blind /download URL.
     mainDownloadBtn.setAttribute('href', RELEASES_PAGE);
     heroDownloadBtn.setAttribute('href', RELEASES_PAGE);
-
     fetchJsonTimeout('/site/version.json', 3000).then(function (res) {
       if (res.ok && res.data && res.data.available === true) {
         dlState.mode = 'local';
+        htmlEl.setAttribute('data-dl-mode', 'local');
         mainDownloadBtn.setAttribute('href', '/download/astil-setup.exe');
         heroDownloadBtn.setAttribute('href', '/download/astil-setup.exe');
         mirrorLink.setAttribute('href', RELEASES_LATEST_EXE);
         mirrorLink.hidden = false;
-
+        tryOnlineBtn.setAttribute('href', '/customer');
         var ver = res.data.version ? String(res.data.version) : '';
-        var verLabel = ver ? (ver.charAt(0) === 'v' ? ver : 'v' + ver) : dlVersion.textContent;
-        dlVersion.textContent = verLabel;
-        if (res.data.size_mb) {
-          dlSize.textContent = String(res.data.size_mb) + ' MB';
-        } else if (res.data.size_bytes) {
-          dlSize.textContent = formatMb(res.data.size_bytes) || dlSize.textContent;
-        }
-        setSha(res.data.sha256 || '');
-
-        dlState.labelZh = '下载 Windows 安装包';
-        dlState.labelEn = 'Download Windows Installer';
-        dlState.heroLabelZh = '下载 Windows 安装包';
-        dlState.heroLabelEn = 'Download for Windows';
-        dlState.metaZh = '本机群星簿已托管安装包 · 局域网直连高速下载（下方附 GitHub 公网备用链接）';
-        dlState.metaEn = 'Hosted by your local Astil instance · Direct LAN download (GitHub mirror linked below)';
+        dlVersion.textContent = ver ? (ver.charAt(0) === 'v' ? ver : 'v' + ver) : dlVersion.textContent;
+        dlSize.textContent = res.data.size_mb ? String(res.data.size_mb) + ' MB' : formatMb(res.data.size_bytes);
+        dlState.sha = String(res.data.sha256 || '');
+        dlShaShort.textContent = dlState.sha ? dlState.sha.slice(0, 16) + '…' : '—';
+        copyShaBtn.disabled = !dlState.sha;
+        dlState.labelZh = '下载 Windows 安装包'; dlState.labelEn = 'Download Windows Installer';
+        dlMeta.textContent = currentLang() === 'en' ? 'Local installer ready' : '本机安装包已就绪 · 可直接下载';
         refreshDownloadLabels();
-        markDownloadReady();
       } else {
-        // Local service reachable but package not hosted: GitHub releases are the safe public route.
         applyGithubMode();
       }
-    }).catch(function () {
-      applyGithubMode();
-    });
+    }).catch(function () { applyGithubMode(); });
   }
-
-  // ---------------- Language switch ----------------
-  function setLang(nextLang, persist) {
-    lang = nextLang === 'en' ? 'en' : 'zh';
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = lang === 'zh'
-      ? '群星簿 Astil — 看见爆款逻辑，一键拍出同款'
-      : 'Astil — Decode viral logic. Ship your remake.';
-
-    var nodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < nodes.length; i++) {
-      var key = nodes[i].getAttribute('data-i18n');
-      if (key && (I18N[lang][key] || I18N.zh[key])) {
-        nodes[i].textContent = t(key);
-      }
-    }
-    document.getElementById('langZh').classList.toggle('active', lang === 'zh');
-    document.getElementById('langEn').classList.toggle('active', lang === 'en');
-    document.getElementById('langToggle').setAttribute('data-lang', lang);
-
-    applyHeroShot(currentHeroShot);
-    applyViralShot(currentViralShot);
-    refreshDownloadLabels();
-
-    if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
-    }
-  }
-
-  document.getElementById('langToggle').addEventListener('click', function () {
-    setLang(lang === 'zh' ? 'en' : 'zh', true);
-  });
-
-  setLang(lang, false);
   initDownload();
-
-  // ---------------- Star trails canvas (<=70 particles, 30fps throttle, pauses when hidden) ----------------
-  (function initStarCanvas() {
-    var canvas = document.getElementById('starCanvas');
-    var heroSection = document.getElementById('heroSection');
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext('2d');
-    var width = 0;
-    var height = 0;
-    var dpr = 1;
-    var rafId = null;
-    var lastFrame = 0;
-    var startTime = performance.now();
-    var heroVisible = true;
-    var reducedMotion = false;
-    try {
-      reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    } catch (e) { /* ignore */ }
-
-    var particles = [];
-    var COLORS = [
-      [229, 181, 103],
-      [124, 184, 255],
-      [235, 240, 250]
-    ];
-    for (var i = 0; i < 56; i++) {
-      var angle = (i * 2.39996);
-      var dist = 70 + (i % 14) * 34;
-      particles.push({
-        angle: angle,
-        dist: dist,
-        size: 0.8 + (i % 4) * 0.32,
-        speed: 0.00002 + (i % 5) * 0.000008,
-        phase: (i * 1.7) % 6.28,
-        color: COLORS[i % 3]
-      });
-    }
-
-    function resize() {
-      var rect = heroSection.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw(now) {
-      var elapsed = now - startTime;
-      ctx.clearRect(0, 0, width, height);
-      var cx = width * (width > 900 ? 0.72 : 0.5);
-      var cy = height * 0.44;
-
-      // Fine gold-line orbital rings (slowly rotating)
-      var ringR = [190, 300, 420, 560];
-      for (var r = 0; r < ringR.length; r++) {
-        var radius = ringR[r];
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(-0.32 + r * 0.14);
-        ctx.scale(1, 0.58 + r * 0.04);
-        ctx.beginPath();
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = r % 2 === 0 ? 'rgba(229, 181, 103, 0.14)' : 'rgba(124, 184, 255, 0.08)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        // Star-trail arcs on each ring
-        var baseRot = elapsed * 0.00005 * (r % 2 === 0 ? 1 : -1) + r * 1.3;
-        for (var seg = 0; seg < 3; seg++) {
-          var a0 = baseRot + seg * 2.1;
-          ctx.beginPath();
-          ctx.arc(0, 0, radius, a0, a0 + 0.42 + r * 0.06);
-          ctx.strokeStyle = 'rgba(229, 181, 103, 0.32)';
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      // Orbiting stars
-      for (var p = 0; p < particles.length; p++) {
-        var st = particles[p];
-        var a = st.angle + (reducedMotion ? 0 : elapsed * st.speed);
-        var sx = cx + Math.cos(a) * st.dist * 1.45;
-        var sy = cy + Math.sin(a) * st.dist * 0.85;
-        var alpha = 0.28 + 0.38 * (0.5 + 0.5 * Math.sin(elapsed * 0.0012 + st.phase));
-        ctx.fillStyle = 'rgba(' + st.color[0] + ',' + st.color[1] + ',' + st.color[2] + ',' + alpha.toFixed(2) + ')';
-        ctx.beginPath();
-        ctx.arc(sx, sy, st.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function loop(now) {
-      rafId = null;
-      if (document.hidden || !heroVisible) return;
-      if (now - lastFrame >= 33) {
-        lastFrame = now;
-        draw(now);
-      }
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-
-    function ensureRunning() {
-      if (document.hidden || !heroVisible || reducedMotion) return;
-      if (rafId === null) rafId = requestAnimationFrame(loop);
-    }
-    function stopLoop() {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }
-
-    resize();
-    draw(performance.now());
-    ensureRunning();
-
-    window.addEventListener('resize', function () {
-      resize();
-      draw(performance.now());
-    });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stopLoop();
-      else ensureRunning();
-    });
-    if ('IntersectionObserver' in window) {
-      try {
-        var io = new IntersectionObserver(function (entries) {
-          for (var n = 0; n < entries.length; n++) {
-            if (entries[n].target === heroSection) {
-              heroVisible = entries[n].isIntersecting;
-            }
-          }
-          if (heroVisible) ensureRunning();
-          else stopLoop();
-        }, { threshold: 0 });
-        io.observe(heroSection);
-      } catch (e) { /* ignore */ }
-    }
-  })();
 })();
 </script>
-</body>
-</html>
+</body></html>
